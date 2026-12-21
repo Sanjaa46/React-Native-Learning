@@ -34,7 +34,7 @@ export default function Index() {
       <View style={styles.card}>
         <Image
           source={`https://api.dicebear.com/9.x/avataaars/svg?seed=alice`}
-          style={styles.profileImage}
+          style={styles.avatar}
           contentFit="cover"
         />
         <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
@@ -68,6 +68,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "white",
+    borderColor: "#ddd",
     borderWidth: 1,
     borderRadius: 12,
     padding: 16,
@@ -75,7 +76,6 @@ const styles = StyleSheet.create({
   name: { fontSize: 24 },
   bio: { color: "#666" },
   content: { padding: 20, backgroundColor: "#f2f2f2" },
-  profileImage: { height: 100, width: 100 },
   bold: { fontWeight: "bold" },
   avatar: {
     height: 100,
@@ -84,5 +84,9 @@ const styles = StyleSheet.create({
     borderColor: "black",
     borderRadius: 50,
   },
-  skill: { fontSize: 20 },
+  skill: {
+    fontSize: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: "#666",
+  },
 });
