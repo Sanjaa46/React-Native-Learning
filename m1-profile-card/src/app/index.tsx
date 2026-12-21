@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView, StyleSheet } from "react-native";
 
 const skills = [
   "RESTful API Design",
@@ -30,22 +30,22 @@ const skills = [
 
 export default function Index() {
   return (
-    <ScrollView>
+    <ScrollView contentContainerStyle={styles.content}>
       <Image
         source={`https://api.dicebear.com/9.x/avataaars/svg?seed=alice`}
-        style={{ height: 100, width: 100 }}
+        style={styles.profileImage}
         contentFit="cover"
       />
-      <Text>Sanjaa</Text>
-      <Text>
-        I build <Text style={{ fontWeight: "bold" }}>APIs</Text> with FastAPI
+      <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
+      <Text style={styles.bio}>
+        I build <Text style={styles.bold}>APIs</Text> with FastAPI
       </Text>
       {/* Avatars */}
       <ScrollView horizontal>
         {skills.slice(0, 5).map((seed) => (
           <Image
             source={`https://api.dicebear.com/9.x/avataaars/svg?seed=${seed}`}
-            style={{ height: 100, width: 100 }}
+            style={styles.avatar}
             key={seed}
             contentFit="cover"
           />
@@ -54,7 +54,7 @@ export default function Index() {
       {/* Skills */}
       <View>
         {skills.map((skill) => (
-          <Text style={{ fontSize: 20 }} key={skill}>
+          <Text style={styles.skill} key={skill}>
             {skill}
           </Text>
         ))}
@@ -62,3 +62,13 @@ export default function Index() {
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  name: { fontSize: 24 },
+  bio: { color: "#666" },
+  content: { padding: 20 },
+  profileImage: { height: 100, width: 100 },
+  bold: { fontWeight: "bold" },
+  avatar: { height: 100, width: 100 },
+  skill: { fontSize: 20 },
+});
