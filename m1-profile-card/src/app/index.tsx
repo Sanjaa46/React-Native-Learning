@@ -37,10 +37,12 @@ export default function Index() {
           style={styles.avatar}
           contentFit="cover"
         />
-        <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
-        <Text style={styles.bio}>
-          I build <Text style={styles.bold}>APIs</Text> with FastAPI
-        </Text>
+        <View style={styles.profileSummery}>
+          <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
+          <Text style={styles.bio}>
+            I build <Text style={styles.bold}>APIs</Text> with FastAPI
+          </Text>
+        </View>
       </View>
       {/* Avatars */}
       <ScrollView horizontal>
@@ -67,12 +69,17 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   card: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "white",
     borderColor: "#ddd",
     borderWidth: 1,
     borderRadius: 12,
     padding: 16,
     boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+  },
+  profileSummery: {
+    marginLeft: 10,
   },
   name: { fontSize: 24 },
   bio: { color: "#666" },
