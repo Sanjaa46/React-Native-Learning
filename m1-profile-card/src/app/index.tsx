@@ -31,15 +31,17 @@ const skills = [
 export default function Index() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Image
-        source={`https://api.dicebear.com/9.x/avataaars/svg?seed=alice`}
-        style={styles.profileImage}
-        contentFit="cover"
-      />
-      <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
-      <Text style={styles.bio}>
-        I build <Text style={styles.bold}>APIs</Text> with FastAPI
-      </Text>
+      <View style={styles.card}>
+        <Image
+          source={`https://api.dicebear.com/9.x/avataaars/svg?seed=alice`}
+          style={styles.profileImage}
+          contentFit="cover"
+        />
+        <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
+        <Text style={styles.bio}>
+          I build <Text style={styles.bold}>APIs</Text> with FastAPI
+        </Text>
+      </View>
       {/* Avatars */}
       <ScrollView horizontal>
         {skills.slice(0, 5).map((seed) => (
@@ -64,11 +66,23 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
+  card: {
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 16,
+  },
   name: { fontSize: 24 },
   bio: { color: "#666" },
-  content: { padding: 20 },
+  content: { padding: 20, backgroundColor: "#f2f2f2" },
   profileImage: { height: 100, width: 100 },
   bold: { fontWeight: "bold" },
-  avatar: { height: 100, width: 100 },
+  avatar: {
+    height: 100,
+    width: 100,
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 50,
+  },
   skill: { fontSize: 20 },
 });
