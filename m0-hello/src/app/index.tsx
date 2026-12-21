@@ -2,8 +2,9 @@ import * as Device from "expo-device";
 import { Platform, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Card } from "@/components/Card";
-import { Counter } from "@/components/Counter";
+import { StatusBadge } from "@/components/status-badge";
+import { Counter } from "@/components/counter";
+import { Card } from "@/components/card";
 import { Greeting } from "@/components/Greeting";
 import { AnimatedIcon } from "@/components/animated-icon";
 import { HintRow } from "@/components/hint-row";
@@ -50,6 +51,9 @@ export default function HomeScreen() {
           <Greeting name="Sanjaa" age={23} />
         </Card>
         <Counter />
+        <StatusBadge status="offline" />
+        <StatusBadge status="online" />
+        <StatusBadge status="away" />
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
