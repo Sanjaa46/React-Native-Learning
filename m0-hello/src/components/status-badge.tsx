@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { Text } from "react-native";
 
 export type Status = "online" | "offline" | "away";
 const colors: Record<Status, string> = {
@@ -12,9 +12,5 @@ type StatusBadgeProps = {
 };
 
 export function StatusBadge({ status }: StatusBadgeProps) {
-  return (
-    <View>
-      <Text style={{ color: colors[status] }}>{status}</Text>
-    </View>
-  );
+  return <Text style={{ color: colors[status] }}>{status}</Text>;
 }
