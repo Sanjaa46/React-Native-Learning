@@ -33,7 +33,7 @@ export default function Index() {
     <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.card}>
         <Image
-          source={`https://api.dicebear.com/9.x/avataaars/svg?seed=alice`}
+          source={"https://api.dicebear.com/9.x/avataaars/svg?seed=alice"}
           style={styles.avatar}
           contentFit="cover"
         />
