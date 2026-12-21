@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBadge } from "@/components/status-badge";
 import { Counter } from "@/components/counter";
 import { Card } from "@/components/card";
-import { Greeting } from "@/components/Greeting";
+import { Greeting } from "@/components/greeting";
 import { AnimatedIcon } from "@/components/animated-icon";
 import { HintRow } from "@/components/hint-row";
 import { ThemedText } from "@/components/themed-text";
