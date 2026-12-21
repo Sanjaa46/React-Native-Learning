@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     padding: 16,
+    boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
   },
   name: { fontSize: 24 },
   bio: { color: "#666" },
