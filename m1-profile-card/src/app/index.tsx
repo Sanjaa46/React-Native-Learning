@@ -1,3 +1,4 @@
+import { Card } from "@/components/card";
 import { Stat } from "@/components/stat";
 import { Image } from "expo-image";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -32,7 +33,7 @@ const skills = [
 export default function Index() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <View style={styles.card}>
+      <Card style={styles.card}>
         <Image
           source="https://api.dicebear.com/9.x/avataaars/svg?seed=alice"
           style={styles.avatar}
@@ -45,7 +46,7 @@ export default function Index() {
             the bio too long
           </Text>
         </View>
-      </View>
+      </Card>
       {/* Stats */}
       <View style={styles.stats}>
         <Stat value="120" label="Posts" style={{ flex: 1 }} />
@@ -64,13 +65,15 @@ export default function Index() {
         ))}
       </ScrollView>
       {/* Skills */}
-      <View>
-        {skills.map((skill) => (
-          <Text style={styles.skill} key={skill}>
-            {skill}
-          </Text>
-        ))}
-      </View>
+      <Card>
+        <View>
+          {skills.map((skill) => (
+            <Text style={styles.skill} key={skill}>
+              {skill}
+            </Text>
+          ))}
+        </View>
+      </Card>
     </ScrollView>
   );
 }
@@ -80,12 +83,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "white",
-    borderColor: "#ddd",
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 16,
-    boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
   },
   profileSummary: { flex: 1 },
   name: { fontSize: 24 },
