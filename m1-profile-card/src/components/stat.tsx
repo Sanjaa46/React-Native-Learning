@@ -1,18 +1,18 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
-type StatProps = { stat: string; label: string; itemFlex?: number };
+type StatProps = { value: string; label: string; style?: StyleProp<ViewStyle> };
 
-export function Stat({ stat, label, itemFlex = 1 }: StatProps) {
+export function Stat({ value, label, style }: StatProps) {
   return (
-    <View style={[styles.stat, { flex: itemFlex }]}>
-      <Text style={styles.bold}>{stat}</Text>
+    <View style={[styles.stat, style]}>
+      <Text style={styles.bold}>{value}</Text>
       <Text style={styles.label}>{label}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  stat: { flex: 1, alignItems: "center" },
+  stat: { alignItems: "center" },
   label: { color: "#666" },
   bold: { fontWeight: "bold" },
 });

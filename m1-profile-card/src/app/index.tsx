@@ -48,9 +48,9 @@ export default function Index() {
       </View>
       {/* Stats */}
       <View style={styles.stats}>
-        <Stat stat="120" label="Posts" />
-        <Stat stat="1k" label="Followers" itemFlex={2} />
-        <Stat stat="12" label="Following" />
+        <Stat value="120" label="Posts" style={{ flex: 1 }} />
+        <Stat value="1k" label="Followers" style={{ flex: 2 }} />
+        <Stat value="12" label="Following" style={{ flex: 1 }} />
       </View>
       {/* Avatars */}
       <ScrollView horizontal contentContainerStyle={{ gap: 8 }}>
@@ -87,9 +87,7 @@ const styles = StyleSheet.create({
     padding: 16,
     boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
   },
-  profileSummary: {
-    flex: 1,
-  },
+  profileSummary: { flex: 1 },
   name: { fontSize: 24 },
   bio: { color: "#666" },
   stats: { flexDirection: "row" },
