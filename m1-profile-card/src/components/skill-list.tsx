@@ -2,9 +2,9 @@ import { Card } from "@/components/card";
 import { SectionTitle } from "@/components/section-title";
 import { StyleSheet, Text, View } from "react-native";
 
-type SkillProps = { title?: string; skills: string[] };
+type SkillListProps = { title?: string; skills: string[] };
 
-export function SkillList({ title, skills }: SkillProps) {
+export function SkillList({ title, skills }: SkillListProps) {
   return (
     <View>
       {title != null && <SectionTitle title={title} />}

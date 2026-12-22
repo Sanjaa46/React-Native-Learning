@@ -2,9 +2,9 @@ import { Avatar } from "@/components/avatar";
 import { SectionTitle } from "@/components/section-title";
 import { ScrollView, View } from "react-native";
 
-type AvatarProps = { title?: string; seeds: string[] };
+type AvatarRowProps = { title?: string; seeds: string[] };
 
-export function AvatarRow({ title, seeds }: AvatarProps) {
+export function AvatarRow({ title, seeds }: AvatarRowProps) {
   return (
     <View>
       {title != null && <SectionTitle title={title} />}
