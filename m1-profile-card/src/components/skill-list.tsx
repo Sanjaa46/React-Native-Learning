@@ -1,24 +1,35 @@
 import { Card } from "@/components/card";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { SectionTitle } from "./section-title";
 
-type SkillProps = { skills: string[] };
+type SkillProps = { title?: string; skills: string[] };
 
-export function SkillList({ skills }: SkillProps) {
+export function SkillList({ title, skills }: SkillProps) {
   return (
-    <Card>
-      {skills.map((skill) => (
-        <Text style={styles.skill} key={skill}>
-          {skill}
-        </Text>
-      ))}
-    </Card>
+    <View>
+      {title != null && <SectionTitle title={title} />}
+      <Card style={styles.container}>
+        {skills.map((skill) => (
+          <Text style={styles.skill} key={skill}>
+            {skill}
+          </Text>
+        ))}
+      </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+  },
   skill: {
-    fontSize: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: "#666",
+    fontSize: 12,
+    margin: 5,
+    padding: 2,
+    borderWidth: 1,
+    borderColor: "#666",
+    borderRadius: 10,
   },
 });

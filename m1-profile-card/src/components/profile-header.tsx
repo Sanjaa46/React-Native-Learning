@@ -1,7 +1,7 @@
 import { Card } from "@/components/card";
-import { Image } from "expo-image";
 import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { Avatar } from "./avatar";
 
 type ProfileHeaderProps = {
   name: string;
@@ -16,7 +16,7 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   return (
     <Card style={styles.header}>
-      <Image source={avatarUrl} style={styles.avatar} contentFit="cover" />
+      <Avatar uri={avatarUrl} />
       <View style={styles.profileSummary}>
         <Text style={styles.name}>{name}</Text>
         {children}
@@ -33,12 +33,4 @@ const styles = StyleSheet.create({
   },
   profileSummary: { flex: 1 },
   name: { fontSize: 24, fontWeight: "bold" },
-  bio: { color: "#666" },
-  avatar: {
-    height: 100,
-    width: 100,
-    borderWidth: 1,
-    borderColor: "black",
-    borderRadius: 50,
-  },
 });
