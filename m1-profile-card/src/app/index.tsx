@@ -1,6 +1,6 @@
+import { Stat } from "@/components/stat";
 import { Image } from "expo-image";
-import { CurrentRenderContext } from "expo-router/build/react-navigation/index.js";
-import { Text, View, ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 const skills = [
   "RESTful API Design",
@@ -48,18 +48,9 @@ export default function Index() {
       </View>
       {/* Stats */}
       <View style={styles.stats}>
-        <View style={styles.stat}>
-          <Text style={styles.bold}>120</Text>
-          <Text style={styles.label}>Posts</Text>
-        </View>
-        <View style={[styles.stat, {flex: 2}]}>
-          <Text style={styles.bold}>1k</Text>
-          <Text style={styles.label}>Followers</Text>
-        </View>
-        <View style={styles.stat}>
-          <Text style={styles.bold}>12</Text>
-          <Text style={styles.label}>Following</Text>
-        </View>
+        <Stat stat="120" label="Posts" />
+        <Stat stat="1k" label="Followers" itemFlex={2} />
+        <Stat stat="12" label="Following" />
       </View>
       {/* Avatars */}
       <ScrollView horizontal contentContainerStyle={{ gap: 8 }}>
@@ -102,8 +93,6 @@ const styles = StyleSheet.create({
   name: { fontSize: 24 },
   bio: { color: "#666" },
   stats: { flexDirection: "row" },
-  stat: { flex: 1, alignItems: "center" },
-  label: { color: "#666" },
   content: { padding: 20, backgroundColor: "#f2f2f2", gap: 16 },
   bold: { fontWeight: "bold" },
   avatar: {
