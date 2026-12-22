@@ -66,13 +66,11 @@ export default function Index() {
       </ScrollView>
       {/* Skills */}
       <Card>
-        <View>
-          {skills.map((skill) => (
-            <Text style={styles.skill} key={skill}>
-              {skill}
-            </Text>
-          ))}
-        </View>
+        {skills.map((skill) => (
+          <Text style={styles.skill} key={skill}>
+            {skill}
+          </Text>
+        ))}
       </Card>
     </ScrollView>
   );
