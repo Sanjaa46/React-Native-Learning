@@ -1,4 +1,4 @@
-import { AvatarRows } from "@/components/avatar-row";
+import { AvatarRow } from "@/components/avatar-row";
 import { ProfileHeader } from "@/components/profile-header";
 import { SkillList } from "@/components/skill-list";
 import { Stat } from "@/components/stat";
@@ -27,7 +27,7 @@ export default function Index() {
         <Stat value="12" label="Following" style={{ flex: 1 }} />
       </View>
       {/* Avatars */}
-      <AvatarRows title="Firends" seeds={seeds} />
+      <AvatarRow title="Friends" seeds={seeds} />
       {/* Skills */}
       <SkillList title="Skills" skills={skills} />
     </ScrollView>

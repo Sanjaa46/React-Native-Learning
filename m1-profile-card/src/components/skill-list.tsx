@@ -1,6 +1,6 @@
 import { Card } from "@/components/card";
+import { SectionTitle } from "@/components/section-title";
 import { StyleSheet, Text, View } from "react-native";
-import { SectionTitle } from "./section-title";
 
 type SkillProps = { title?: string; skills: string[] };
 
@@ -23,10 +23,10 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     flexWrap: "wrap",
+    gap: 5,
   },
   skill: {
     fontSize: 12,
-    margin: 5,
     padding: 2,
     borderWidth: 1,
     borderColor: "#666",

@@ -16,7 +16,6 @@ export function Avatar({ uri, size = 100, style }: AvatarProps) {
         { height: size, width: size, borderRadius: size / 2 },
         style,
       ]}
-      key={uri}
       contentFit="cover"
     />
   );

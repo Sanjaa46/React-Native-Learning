@@ -1,7 +1,7 @@
+import { Avatar } from "@/components/avatar";
 import { Card } from "@/components/card";
 import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Avatar } from "./avatar";
 
 type ProfileHeaderProps = {
   name: string;
