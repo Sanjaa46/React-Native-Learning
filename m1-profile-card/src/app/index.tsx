@@ -48,15 +48,15 @@ export default function Index() {
       </View>
       {/* Stats */}
       <View style={styles.stats}>
-        <View style={styles.child}>
+        <View style={styles.stat}>
           <Text style={styles.bold}>120</Text>
           <Text style={styles.label}>Posts</Text>
         </View>
-        <View style={styles.child}>
+        <View style={[styles.stat, {flex: 2}]}>
           <Text style={styles.bold}>1k</Text>
           <Text style={styles.label}>Followers</Text>
         </View>
-        <View style={styles.child}>
+        <View style={styles.stat}>
           <Text style={styles.bold}>12</Text>
           <Text style={styles.label}>Following</Text>
         </View>
@@ -87,7 +87,6 @@ export default function Index() {
 const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
-    flex: 1,
     alignItems: "center",
     backgroundColor: "white",
     borderColor: "#ddd",
@@ -103,7 +102,7 @@ const styles = StyleSheet.create({
   name: { fontSize: 24 },
   bio: { color: "#666" },
   stats: { flexDirection: "row" },
-  child: { flex: 1, alignItems: "center" },
+  stat: { flex: 1, alignItems: "center" },
   label: { color: "#666" },
   content: { padding: 20, backgroundColor: "#f2f2f2" },
   bold: { fontWeight: "bold" },
