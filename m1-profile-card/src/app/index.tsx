@@ -1,52 +1,22 @@
-import { Card } from "@/components/card";
+import { ProfileHeader } from "@/components/profile-header";
+import { SkillList } from "@/components/skill-list";
 import { Stat } from "@/components/stat";
+import { skills } from "@/constants/skills";
 import { Image } from "expo-image";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-
-const skills = [
-  "RESTful API Design",
-  "GraphQL",
-  "gRPC",
-  "SQL & Relational Databases",
-  "PostgreSQL",
-  "NoSQL Databases",
-  "Redis & Caching",
-  "Database Indexing & Query Optimization",
-  "Authentication & Authorization (JWT, OAuth 2.0, RBAC)",
-  "Message Brokers (Kafka, RabbitMQ)",
-  "Microservices Architecture",
-  "Event-Driven Architecture",
-  "Docker & Containerization",
-  "Kubernetes",
-  "CI/CD Pipelines",
-  "Automated Testing (Unit, Integration, E2E)",
-  "Observability (Logging, Metrics, Distributed Tracing)",
-  "System Design & Scalability",
-  "Security Best Practices (OWASP, Rate Limiting, Encryption)",
-  "WebSockets & Real-Time Communication",
-  "ORM & Database Migrations",
-  "Serverless Architecture",
-  "Git & Version Control",
-  "Linux & CLI Administration",
-];
 
 export default function Index() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Card style={styles.card}>
-        <Image
-          source="https://api.dicebear.com/9.x/avataaars/svg?seed=alice"
-          style={styles.avatar}
-          contentFit="cover"
-        />
-        <View style={styles.profileSummary}>
-          <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
-          <Text style={styles.bio}>
-            I build <Text style={styles.bold}>APIs</Text> with FastAPI. Making
-            the bio too long
-          </Text>
-        </View>
-      </Card>
+      <ProfileHeader
+        name="Sanjaa"
+        avatarUrl="https://api.dicebear.com/9.x/avataaars/svg?seed=sed"
+      >
+        <Text style={styles.bio}>
+          I build <Text style={styles.bold}>APIs</Text> with FastAPI. Making the
+          bio too long
+        </Text>
+      </ProfileHeader>
       {/* Stats */}
       <View style={styles.stats}>
         <Stat value="120" label="Posts" style={{ flex: 1 }} />
@@ -65,25 +35,12 @@ export default function Index() {
         ))}
       </ScrollView>
       {/* Skills */}
-      <Card>
-        {skills.map((skill) => (
-          <Text style={styles.skill} key={skill}>
-            {skill}
-          </Text>
-        ))}
-      </Card>
+      <SkillList skills={skills} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
-  profileSummary: { flex: 1 },
-  name: { fontSize: 24 },
   bio: { color: "#666" },
   stats: { flexDirection: "row" },
   content: { padding: 20, backgroundColor: "#f2f2f2", gap: 16 },
@@ -94,10 +51,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "black",
     borderRadius: 50,
-  },
-  skill: {
-    fontSize: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: "#666",
   },
 });
