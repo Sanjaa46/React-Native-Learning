@@ -62,7 +62,7 @@ export default function Index() {
         </View>
       </View>
       {/* Avatars */}
-      <ScrollView horizontal>
+      <ScrollView horizontal contentContainerStyle={{ gap: 8 }}>
         {skills.slice(0, 5).map((seed) => (
           <Image
             source={`https://api.dicebear.com/9.x/avataaars/svg?seed=${seed}`}
@@ -88,6 +88,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
+    gap: 12,
     backgroundColor: "white",
     borderColor: "#ddd",
     borderWidth: 1,
@@ -97,14 +98,13 @@ const styles = StyleSheet.create({
   },
   profileSummary: {
     flex: 1,
-    marginLeft: 10,
   },
   name: { fontSize: 24 },
   bio: { color: "#666" },
   stats: { flexDirection: "row" },
   stat: { flex: 1, alignItems: "center" },
   label: { color: "#666" },
-  content: { padding: 20, backgroundColor: "#f2f2f2" },
+  content: { padding: 20, backgroundColor: "#f2f2f2", gap: 16 },
   bold: { fontWeight: "bold" },
   avatar: {
     height: 100,
