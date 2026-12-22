@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { CurrentRenderContext } from "expo-router/build/react-navigation/index.js";
 import { Text, View, ScrollView, StyleSheet } from "react-native";
 
 const skills = [
@@ -33,15 +34,31 @@ export default function Index() {
     <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.card}>
         <Image
-          source={"https://api.dicebear.com/9.x/avataaars/svg?seed=alice"}
+          source="https://api.dicebear.com/9.x/avataaars/svg?seed=alice"
           style={styles.avatar}
           contentFit="cover"
         />
-        <View style={styles.profileSummery}>
+        <View style={styles.profileSummary}>
           <Text style={[styles.name, styles.bold]}>Sanjaa</Text>
           <Text style={styles.bio}>
-            I build <Text style={styles.bold}>APIs</Text> with FastAPI
+            I build <Text style={styles.bold}>APIs</Text> with FastAPI. Making
+            the bio too long
           </Text>
+        </View>
+      </View>
+      {/* Stats */}
+      <View style={styles.stats}>
+        <View style={styles.child}>
+          <Text style={styles.bold}>120</Text>
+          <Text style={styles.label}>Posts</Text>
+        </View>
+        <View style={styles.child}>
+          <Text style={styles.bold}>1k</Text>
+          <Text style={styles.label}>Followers</Text>
+        </View>
+        <View style={styles.child}>
+          <Text style={styles.bold}>12</Text>
+          <Text style={styles.label}>Following</Text>
         </View>
       </View>
       {/* Avatars */}
@@ -70,6 +87,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
+    flex: 1,
     alignItems: "center",
     backgroundColor: "white",
     borderColor: "#ddd",
@@ -78,11 +96,15 @@ const styles = StyleSheet.create({
     padding: 16,
     boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
   },
-  profileSummery: {
+  profileSummary: {
+    flex: 1,
     marginLeft: 10,
   },
   name: { fontSize: 24 },
   bio: { color: "#666" },
+  stats: { flexDirection: "row" },
+  child: { flex: 1, alignItems: "center" },
+  label: { color: "#666" },
   content: { padding: 20, backgroundColor: "#f2f2f2" },
   bold: { fontWeight: "bold" },
   avatar: {
