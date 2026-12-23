@@ -14,7 +14,6 @@ export default function Index() {
       title: "Get something",
       done: false,
     };
-    // setTodos([...todos, newTodo]);
     setTodos((prev) => [...prev, newTodo]);
   }
 
@@ -32,13 +31,11 @@ export default function Index() {
 
   return (
     <View>
-      <Text style={{ fontSize: 20, fontWeight: "bold", marginBottom: 10 }}>
-        Todos
-      </Text>
+      <Text style={styles.sectionTitle}>Todos</Text>
       <View>
         {todos.map((todo) => (
           <View key={todo.id} style={styles.item}>
-            <Text style={[{ flex: 1 }, todo.done && styles.done]}>
+            <Text style={[styles.todoTitle, todo.done && styles.done]}>
               {todo.title}
             </Text>
             <Button title="Delete" onPress={() => deleteItem(todo.id)} />
@@ -55,6 +52,14 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+  todoTitle: {
+    flex: 1,
+  },
   item: {
     flexDirection: "row",
     alignItems: "center",
