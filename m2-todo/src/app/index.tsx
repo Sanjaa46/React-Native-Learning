@@ -27,12 +27,12 @@ export default function Index() {
       "Delete?",
       "Are you sure want to delete this item?",
       [
+        { text: "Cancel", style: "cancel" },
         {
-          text: "Confirm",
+          text: "Delete",
           style: "destructive",
           onPress: () => deleteItem(todo.id),
         },
-        { text: "Cancel", style: "cancel" },
       ],
       { cancelable: true },
     );
@@ -66,7 +66,7 @@ export default function Index() {
             />
           </View>
         ))}
-        <AppButton title="Add" onPress={addItem} />
+        <AppButton title="Add" onPress={addItem} style={styles.button} />
       </View>
     </View>
   );
@@ -83,14 +83,17 @@ const styles = StyleSheet.create({
   todoTitle: {
     flex: 1,
   },
-  container: {},
+  container: { gap: 5 },
   item: {
     flexDirection: "row",
     alignItems: "center",
+    padding: 5,
+    gap: 5,
   },
   done: {
     textDecorationLine: "line-through",
     color: "gray",
   },
   delete: { backgroundColor: "red" },
+  button: { alignSelf: "center" },
 });

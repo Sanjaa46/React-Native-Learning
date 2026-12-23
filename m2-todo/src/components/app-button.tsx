@@ -30,7 +30,7 @@ export function AppButton({ title, onPress, style }: AppButtonProps) {
 const styles = StyleSheet.create({
   button: {
     padding: 10,
-    alignSelf: "center",
+    alignItems: "center",
     backgroundColor: "rgb(7, 110, 170)",
     borderRadius: 5,
   },
@@ -39,6 +39,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "white",
-    fontSize: 15,
+    fontSize: 12,
   },
 });
