@@ -74,7 +74,9 @@ export default function Index() {
         ListEmptyComponent={
           <View>
             <Text style={styles.listEmpty}>No todos yet</Text>
-            <Text style={styles.listEmpty}>Type one below and tap Add</Text>
+            <Text style={[styles.listEmpty, styles.listEmptyHint]}>
+              Type one below and tap Add
+            </Text>
           </View>
         }
         style={styles.container}
@@ -130,6 +132,7 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   listContent: { gap: 5 },
   listEmpty: { fontSize: 18, alignSelf: "center", opacity: 0.5 },
+  listEmptyHint: { fontSize: 14 },
   item: {
     flexDirection: "row",
     alignItems: "center",
