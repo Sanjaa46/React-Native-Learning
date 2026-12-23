@@ -3,25 +3,25 @@ import { Todo } from "@/types/todo";
 import { StyleSheet, Text, View } from "react-native";
 
 type TodoItemProps = {
-  item: Todo;
+  todo: Todo;
   onToggle: (id: number) => void;
-  onDelete: (item: Todo) => void;
+  onDelete: (todo: Todo) => void;
 };
 
-export function TodoItem({ item, onToggle, onDelete }: TodoItemProps) {
+export function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
   return (
-    <View style={styles.item}>
-      <Text style={[styles.todoTitle, item.done && styles.done]}>
-        {item.title}
+    <View style={styles.todo}>
+      <Text style={[styles.todoTitle, todo.done && styles.done]}>
+        {todo.title}
       </Text>
       <AppButton
         title="Delete"
-        onPress={() => onDelete(item)}
+        onPress={() => onDelete(todo)}
         style={styles.delete}
       />
       <AppButton
-        title={item.done ? "Undo" : "Done"}
-        onPress={() => onToggle(item.id)}
+        title={todo.done ? "Undo" : "Done"}
+        onPress={() => onToggle(todo.id)}
       />
     </View>
   );
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     flex: 1,
   },
-  item: {
+  todo: {
     flexDirection: "row",
     alignItems: "center",
     padding: 5,
