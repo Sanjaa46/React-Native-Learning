@@ -9,12 +9,27 @@ export default function Index() {
     { id: 2, title: "Fix socket", done: false },
   ]);
   function addItem() {
-    const newTodo = { id: Date.now(), title: "Get something", done: false };
-    setTodos([...todos, newTodo]);
+    const newTodo: Todo = {
+      id: Date.now(),
+      title: "Get something",
+      done: false,
+    };
+    // setTodos([...todos, newTodo]);
+    setTodos((prev) => [...prev, newTodo]);
   }
+
   function deleteItem(id: number) {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   }
+
+  function toggleItem(id: number) {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, done: !todo.done } : todo,
+      ),
+    );
+  }
+
   return (
     <View>
       <Text style={{ fontSize: 20, fontWeight: "bold", marginBottom: 10 }}>
@@ -22,9 +37,15 @@ export default function Index() {
       </Text>
       <View>
         {todos.map((todo) => (
-          <View key={todo.id}>
-            <Text>{todo.title}</Text>
+          <View key={todo.id} style={styles.item}>
+            <Text style={[{ flex: 1 }, todo.done && styles.done]}>
+              {todo.title}
+            </Text>
             <Button title="Delete" onPress={() => deleteItem(todo.id)} />
+            <Button
+              title={todo.done ? "Undo" : "Done"}
+              onPress={() => toggleItem(todo.id)}
+            />
           </View>
         ))}
         <Button title="Add" onPress={addItem} />
@@ -33,4 +54,13 @@ export default function Index() {
   );
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  item: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  done: {
+    textDecorationLine: "line-through",
+    color: "gray",
+  },
+});
