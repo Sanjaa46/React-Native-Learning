@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -68,7 +69,7 @@ export default function Index() {
       style={styles.main}
     >
       <Text style={styles.sectionTitle}>Todos</Text>
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         {todos.map((todo) => (
           <View key={todo.id} style={styles.item}>
             <Text style={[styles.todoTitle, todo.done && styles.done]}>
@@ -85,7 +86,7 @@ export default function Index() {
             />
           </View>
         ))}
-      </View>
+      </ScrollView>
       <View style={styles.todoBoxContainer}>
         <TextInput
           value={todoTitle}
