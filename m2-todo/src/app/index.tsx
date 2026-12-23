@@ -1,5 +1,6 @@
+import { AppButton } from "@/components/app-button";
 import { useState } from "react";
-import { Button, Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 type Todo = { id: number; title: string; done: boolean };
 
@@ -38,19 +39,18 @@ export default function Index() {
             <Text style={[styles.todoTitle, todo.done && styles.done]}>
               {todo.title}
             </Text>
-            <Button title="Delete" onPress={() => deleteItem(todo.id)} />
-            <Button
+            <AppButton
+              title="Delete"
+              onPress={() => deleteItem(todo.id)}
+              style={{ backgroundColor: "red" }}
+            />
+            <AppButton
               title={todo.done ? "Undo" : "Done"}
               onPress={() => toggleItem(todo.id)}
             />
           </View>
         ))}
-        <Pressable
-          onPress={addItem}
-          style={({ pressed }) => [styles.add, pressed && styles.addPressed]}
-        >
-          <Text style={styles.addText}>Add</Text>
-        </Pressable>
+        <AppButton title="Add" onPress={addItem} />
       </View>
     </View>
   );
@@ -67,10 +67,7 @@ const styles = StyleSheet.create({
   todoTitle: {
     flex: 1,
   },
-  container: {
-    flex: 1,
-    alignItems: "center",
-  },
+  container: {},
   item: {
     flexDirection: "row",
     alignItems: "center",
@@ -78,19 +75,5 @@ const styles = StyleSheet.create({
   done: {
     textDecorationLine: "line-through",
     color: "gray",
-  },
-  add: {
-    padding: 10,
-    backgroundColor: "lime",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 5,
-  },
-  addPressed: {
-    opacity: 0.6,
-  },
-  addText: {
-    color: "white",
-    fontSize: 15,
   },
 });
