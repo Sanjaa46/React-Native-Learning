@@ -78,6 +78,9 @@ export default function Index() {
           placeholder="New todo"
           maxLength={20}
           style={styles.todoBox}
+          onSubmitEditing={addItem}
+          returnKeyType="done"
+          keyboardType="numeric"
         />
         <AppButton title="Add" onPress={addItem} style={styles.addButton} />
       </View>
