@@ -1,6 +1,6 @@
 import { AppButton } from "@/components/app-button";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Alert, StyleSheet, Text, View } from "react-native";
 
 type Todo = { id: number; title: string; done: boolean };
 
@@ -22,6 +22,22 @@ export default function Index() {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   }
 
+  function confirmDelete(todo: Todo) {
+    Alert.alert(
+      "Delete?",
+      "Are you sure want to delete this item?",
+      [
+        {
+          text: "Confirm",
+          style: "destructive",
+          onPress: () => deleteItem(todo.id),
+        },
+        { text: "Cancel", style: "cancel" },
+      ],
+      { cancelable: true },
+    );
+  }
+
   function toggleItem(id: number) {
     setTodos((prev) =>
       prev.map((todo) =>
@@ -41,8 +57,8 @@ export default function Index() {
             </Text>
             <AppButton
               title="Delete"
-              onPress={() => deleteItem(todo.id)}
-              style={{ backgroundColor: "red" }}
+              onPress={() => confirmDelete(todo)}
+              style={styles.delete}
             />
             <AppButton
               title={todo.done ? "Undo" : "Done"}
@@ -76,4 +92,5 @@ const styles = StyleSheet.create({
     textDecorationLine: "line-through",
     color: "gray",
   },
+  delete: { backgroundColor: "red" },
 });
