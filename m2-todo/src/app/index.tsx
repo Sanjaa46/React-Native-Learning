@@ -30,7 +30,7 @@ export default function Index() {
   }
 
   return (
-    <View>
+    <View style={styles.container}>
       <Text style={styles.sectionTitle}>Todos</Text>
       <View>
         {todos.map((todo) => (
@@ -52,10 +52,12 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    gap: 20,
+  },
   sectionTitle: {
     fontSize: 20,
     fontWeight: "bold",
-    marginBottom: 10,
   },
   todoTitle: {
     flex: 1,
