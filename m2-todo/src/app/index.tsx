@@ -71,7 +71,12 @@ export default function Index() {
       <Text style={styles.sectionTitle}>Todos</Text>
       <FlatList
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={<Text style={styles.listEmpty}>No todos yet</Text>}
+        ListEmptyComponent={
+          <View>
+            <Text style={styles.listEmpty}>No todos yet</Text>
+            <Text style={styles.listEmpty}>Type one below and tap Add</Text>
+          </View>
+        }
         style={styles.container}
         contentContainerStyle={styles.listContent}
         data={todos}
@@ -122,9 +127,9 @@ const styles = StyleSheet.create({
     fontSize: 20,
     flex: 1,
   },
-  container: { gap: 5, flex: 1 },
+  container: { flex: 1 },
   listContent: { gap: 5 },
-  listEmpty: { fontSize: 10, alignSelf: "center", opacity: 0.5 },
+  listEmpty: { fontSize: 18, alignSelf: "center", opacity: 0.5 },
   item: {
     flexDirection: "row",
     alignItems: "center",
