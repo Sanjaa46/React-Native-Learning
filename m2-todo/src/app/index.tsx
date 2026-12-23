@@ -71,7 +71,8 @@ export default function Index() {
       <Text style={styles.sectionTitle}>Todos</Text>
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.container}
+        style={styles.container}
+        contentContainerStyle={{ gap: 5 }}
       >
         {todos.map((todo) => (
           <View key={todo.id} style={styles.item}>
