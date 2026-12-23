@@ -21,6 +21,7 @@ export function AppButton({ title, onPress, style }: AppButtonProps) {
         pressed && styles.buttonPressed,
         style,
       ]}
+      android_ripple={{ color: "rgba(255, 255, 255, 0.3)" }}
     >
       <Text style={styles.buttonText}>{title}</Text>
     </Pressable>
@@ -29,7 +30,9 @@ export function AppButton({ title, onPress, style }: AppButtonProps) {
 
 const styles = StyleSheet.create({
   button: {
-    padding: 10,
+    paddingHorizontal: 15,
+    minHeight: 48,
+    justifyContent: "center",
     alignItems: "center",
     backgroundColor: "rgb(7, 110, 170)",
     borderRadius: 5,
