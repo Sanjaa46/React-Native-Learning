@@ -1,4 +1,4 @@
-import { AppButton } from "@/components/app-button";
+import { TodoInput } from "@/components/todo-input";
 import { TodoItem } from "@/components/todo-item";
 import { Todo } from "@/types/todo";
 import { useHeaderHeight } from "expo-router/react-navigation";
@@ -9,29 +9,23 @@ import {
   KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 
 export default function Index() {
   const headerHeight = useHeaderHeight();
-  const [todoTitle, setTodoTitle] = useState("");
   const [todos, setTodos] = useState<Todo[]>([
     { id: 1, title: "Buy milk", done: false },
     { id: 2, title: "Fix socket", done: false },
   ]);
-  function addItem() {
-    const title = todoTitle.trim();
-    if (title.length == 0) {
-      return;
-    }
-    const newTodo: Todo = {
+
+  function addItem(title: string) {
+    const todo: Todo = {
       id: Date.now(),
       title: title,
       done: false,
     };
-    setTodos((prev) => [...prev, newTodo]);
-    setTodoTitle("");
+    setTodos((prev) => [...prev, todo]);
   }
 
   function deleteItem(id: number) {
@@ -85,24 +79,13 @@ export default function Index() {
         keyExtractor={(todo) => todo.id.toString()}
         renderItem={({ item }) => (
           <TodoItem
-            item={item}
+            todo={item}
             onDelete={confirmDelete}
             onToggle={toggleItem}
           />
         )}
       />
-      <View style={styles.todoBoxContainer}>
-        <TextInput
-          value={todoTitle}
-          onChangeText={setTodoTitle}
-          placeholder="New todo"
-          maxLength={20}
-          style={styles.todoBox}
-          onSubmitEditing={addItem}
-          returnKeyType="done"
-        />
-        <AppButton title="Add" onPress={addItem} style={styles.addButton} />
-      </View>
+      <TodoInput onAdd={addItem} />
     </KeyboardAvoidingView>
   );
 }
@@ -120,12 +103,4 @@ const styles = StyleSheet.create({
   listContent: { gap: 5 },
   listEmpty: { fontSize: 18, alignSelf: "center", opacity: 0.5 },
   listEmptyHint: { fontSize: 14 },
-  addButton: { alignSelf: "center" },
-  todoBoxContainer: { flexDirection: "row", margin: 5, gap: 5 },
-  todoBox: {
-    flex: 1,
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 5,
-  },
 });
