@@ -1,10 +1,11 @@
 import { AppButton } from "@/components/app-button";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
 
 type Todo = { id: number; title: string; done: boolean };
 
 export default function Index() {
+  const [todoTitle, setTodoTitle] = useState("");
   const [todos, setTodos] = useState<Todo[]>([
     { id: 1, title: "Buy milk", done: false },
     { id: 2, title: "Fix socket", done: false },
@@ -12,10 +13,14 @@ export default function Index() {
   function addItem() {
     const newTodo: Todo = {
       id: Date.now(),
-      title: "Get something",
+      title: todoTitle,
       done: false,
     };
+    if (newTodo.title.length == 0 || newTodo.title == null) {
+      return;
+    }
     setTodos((prev) => [...prev, newTodo]);
+    setTodoTitle("");
   }
 
   function deleteItem(id: number) {
@@ -66,6 +71,13 @@ export default function Index() {
             />
           </View>
         ))}
+        <TextInput
+          value={todoTitle}
+          onChangeText={setTodoTitle}
+          placeholder="New todo"
+          maxLength={20}
+          style={styles.todoBox}
+        />
         <AppButton title="Add" onPress={addItem} style={styles.addButton} />
       </View>
     </View>
@@ -81,6 +93,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   todoTitle: {
+    fontSize: 20,
     flex: 1,
   },
   container: { gap: 5 },
@@ -96,4 +109,8 @@ const styles = StyleSheet.create({
   },
   delete: { backgroundColor: "red" },
   addButton: { alignSelf: "center" },
+  todoBox: {
+    borderWidth: 1,
+    borderRadius: 10,
+  },
 });
