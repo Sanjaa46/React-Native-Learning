@@ -1,4 +1,6 @@
 import { AppButton } from "@/components/app-button";
+import { TodoItem } from "@/components/todo-item";
+import { Todo } from "@/types/todo";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import {
@@ -10,8 +12,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-
-type Todo = { id: number; title: string; done: boolean };
 
 export default function Index() {
   const headerHeight = useHeaderHeight();
@@ -84,20 +84,11 @@ export default function Index() {
         data={todos}
         keyExtractor={(todo) => todo.id.toString()}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={[styles.todoTitle, item.done && styles.done]}>
-              {item.title}
-            </Text>
-            <AppButton
-              title="Delete"
-              onPress={() => confirmDelete(item)}
-              style={styles.delete}
-            />
-            <AppButton
-              title={item.done ? "Undo" : "Done"}
-              onPress={() => toggleItem(item.id)}
-            />
-          </View>
+          <TodoItem
+            item={item}
+            onDelete={confirmDelete}
+            onToggle={toggleItem}
+          />
         )}
       />
       <View style={styles.todoBoxContainer}>
@@ -125,25 +116,10 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "bold",
   },
-  todoTitle: {
-    fontSize: 20,
-    flex: 1,
-  },
   container: { flex: 1 },
   listContent: { gap: 5 },
   listEmpty: { fontSize: 18, alignSelf: "center", opacity: 0.5 },
   listEmptyHint: { fontSize: 14 },
-  item: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 5,
-    gap: 5,
-  },
-  done: {
-    textDecorationLine: "line-through",
-    color: "gray",
-  },
-  delete: { backgroundColor: "red" },
   addButton: { alignSelf: "center" },
   todoBoxContainer: { flexDirection: "row", margin: 5, gap: 5 },
   todoBox: {
