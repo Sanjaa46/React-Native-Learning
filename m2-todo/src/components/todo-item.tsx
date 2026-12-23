@@ -1,6 +1,6 @@
+import { AppButton } from "@/components/app-button";
 import { Todo } from "@/types/todo";
 import { StyleSheet, Text, View } from "react-native";
-import { AppButton } from "./app-button";
 
 type TodoItemProps = {
   item: Todo;
