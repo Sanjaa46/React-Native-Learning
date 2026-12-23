@@ -5,7 +5,6 @@ import {
   Alert,
   FlatList,
   KeyboardAvoidingView,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -17,17 +16,10 @@ type Todo = { id: number; title: string; done: boolean };
 export default function Index() {
   const headerHeight = useHeaderHeight();
   const [todoTitle, setTodoTitle] = useState("");
-  // const [todos, setTodos] = useState<Todo[]>([
-  //   { id: 1, title: "Buy milk", done: false },
-  //   { id: 2, title: "Fix socket", done: false },
-  // ]);
-  const [todos, setTodos] = useState<Todo[]>(
-    Array.from({ length: 1000 }, (_, i) => ({
-      id: i + 1,
-      title: `Todo ${i + 1}`,
-      done: false,
-    })),
-  );
+  const [todos, setTodos] = useState<Todo[]>([
+    { id: 1, title: "Buy milk", done: false },
+    { id: 2, title: "Fix socket", done: false },
+  ]);
   function addItem() {
     const title = todoTitle.trim();
     if (title.length == 0) {
@@ -77,35 +69,32 @@ export default function Index() {
       style={styles.main}
     >
       <Text style={styles.sectionTitle}>Todos</Text>
-      <ScrollView
+      <FlatList
         keyboardShouldPersistTaps="handled"
         style={styles.container}
         contentContainerStyle={{ gap: 5 }}
-      >
-        <FlatList
-          data={todos}
-          keyExtractor={(todo) => todo.id.toString()}
-          renderItem={({ item }) => {
-            console.log(item.id);
-            return (
-              <View style={styles.item}>
-                <Text style={[styles.todoTitle, item.done && styles.done]}>
-                  {item.title}
-                </Text>
-                <AppButton
-                  title="Delete"
-                  onPress={() => confirmDelete(item)}
-                  style={styles.delete}
-                />
-                <AppButton
-                  title={item.done ? "Undo" : "Done"}
-                  onPress={() => toggleItem(item.id)}
-                />
-              </View>
-            );
-          }}
-        />
-      </ScrollView>
+        data={todos}
+        keyExtractor={(todo) => todo.id.toString()}
+        renderItem={({ item }) => {
+          console.log(item.id);
+          return (
+            <View style={styles.item}>
+              <Text style={[styles.todoTitle, item.done && styles.done]}>
+                {item.title}
+              </Text>
+              <AppButton
+                title="Delete"
+                onPress={() => confirmDelete(item)}
+                style={styles.delete}
+              />
+              <AppButton
+                title={item.done ? "Undo" : "Done"}
+                onPress={() => toggleItem(item.id)}
+              />
+            </View>
+          );
+        }}
+      />
       <View style={styles.todoBoxContainer}>
         <TextInput
           value={todoTitle}
