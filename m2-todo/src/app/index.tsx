@@ -25,7 +25,7 @@ export default function Index() {
   function confirmDelete(todo: Todo) {
     Alert.alert(
       "Delete?",
-      "Are you sure you want to delete this item?",
+      `Are you sure you want to delete this '${todo.title}' item?`,
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -66,7 +66,7 @@ export default function Index() {
             />
           </View>
         ))}
-        <AppButton title="Add" onPress={addItem} style={styles.button} />
+        <AppButton title="Add" onPress={addItem} style={styles.addButton} />
       </View>
     </View>
   );
@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
     color: "gray",
   },
   delete: { backgroundColor: "red" },
-  button: { alignSelf: "center" },
+  addButton: { alignSelf: "center" },
 });
