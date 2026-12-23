@@ -3,6 +3,7 @@ import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import {
   Alert,
+  FlatList,
   KeyboardAvoidingView,
   ScrollView,
   StyleSheet,
@@ -16,10 +17,17 @@ type Todo = { id: number; title: string; done: boolean };
 export default function Index() {
   const headerHeight = useHeaderHeight();
   const [todoTitle, setTodoTitle] = useState("");
-  const [todos, setTodos] = useState<Todo[]>([
-    { id: 1, title: "Buy milk", done: false },
-    { id: 2, title: "Fix socket", done: false },
-  ]);
+  // const [todos, setTodos] = useState<Todo[]>([
+  //   { id: 1, title: "Buy milk", done: false },
+  //   { id: 2, title: "Fix socket", done: false },
+  // ]);
+  const [todos, setTodos] = useState<Todo[]>(
+    Array.from({ length: 1000 }, (_, i) => ({
+      id: i + 1,
+      title: `Todo ${i + 1}`,
+      done: false,
+    })),
+  );
   function addItem() {
     const title = todoTitle.trim();
     if (title.length == 0) {
@@ -74,22 +82,29 @@ export default function Index() {
         style={styles.container}
         contentContainerStyle={{ gap: 5 }}
       >
-        {todos.map((todo) => (
-          <View key={todo.id} style={styles.item}>
-            <Text style={[styles.todoTitle, todo.done && styles.done]}>
-              {todo.title}
-            </Text>
-            <AppButton
-              title="Delete"
-              onPress={() => confirmDelete(todo)}
-              style={styles.delete}
-            />
-            <AppButton
-              title={todo.done ? "Undo" : "Done"}
-              onPress={() => toggleItem(todo.id)}
-            />
-          </View>
-        ))}
+        <FlatList
+          data={todos}
+          keyExtractor={(todo) => todo.id.toString()}
+          renderItem={({ item }) => {
+            console.log(item.id);
+            return (
+              <View style={styles.item}>
+                <Text style={[styles.todoTitle, item.done && styles.done]}>
+                  {item.title}
+                </Text>
+                <AppButton
+                  title="Delete"
+                  onPress={() => confirmDelete(item)}
+                  style={styles.delete}
+                />
+                <AppButton
+                  title={item.done ? "Undo" : "Done"}
+                  onPress={() => toggleItem(item.id)}
+                />
+              </View>
+            );
+          }}
+        />
       </ScrollView>
       <View style={styles.todoBoxContainer}>
         <TextInput
