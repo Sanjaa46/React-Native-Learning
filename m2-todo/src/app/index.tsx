@@ -1,10 +1,19 @@
 import { AppButton } from "@/components/app-button";
+import { useHeaderHeight } from "expo-router/build/react-navigation/index.js";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Alert,
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 type Todo = { id: number; title: string; done: boolean };
 
 export default function Index() {
+  const headerHeight = useHeaderHeight();
   const [todoTitle, setTodoTitle] = useState("");
   const [todos, setTodos] = useState<Todo[]>([
     { id: 1, title: "Buy milk", done: false },
@@ -53,7 +62,11 @@ export default function Index() {
   }
 
   return (
-    <View style={styles.main}>
+    <KeyboardAvoidingView
+      behavior="padding"
+      keyboardVerticalOffset={headerHeight}
+      style={styles.main}
+    >
       <Text style={styles.sectionTitle}>Todos</Text>
       <View style={styles.container}>
         {todos.map((todo) => (
@@ -72,6 +85,8 @@ export default function Index() {
             />
           </View>
         ))}
+      </View>
+      <View style={styles.todoBoxContainer}>
         <TextInput
           value={todoTitle}
           onChangeText={setTodoTitle}
@@ -80,17 +95,18 @@ export default function Index() {
           style={styles.todoBox}
           onSubmitEditing={addItem}
           returnKeyType="done"
-          keyboardType="numeric"
+          keyboardType="default"
         />
         <AppButton title="Add" onPress={addItem} style={styles.addButton} />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   main: {
     gap: 20,
+    flex: 1,
   },
   sectionTitle: {
     fontSize: 20,
@@ -100,7 +116,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     flex: 1,
   },
-  container: { gap: 5 },
+  container: { gap: 5, flex: 1 },
   item: {
     flexDirection: "row",
     alignItems: "center",
@@ -113,7 +129,9 @@ const styles = StyleSheet.create({
   },
   delete: { backgroundColor: "red" },
   addButton: { alignSelf: "center" },
+  todoBoxContainer: { flexDirection: "row", margin: 5, gap: 5 },
   todoBox: {
+    flex: 1,
     borderWidth: 1,
     borderRadius: 10,
     padding: 5,
