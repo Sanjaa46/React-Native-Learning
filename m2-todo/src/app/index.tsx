@@ -71,29 +71,27 @@ export default function Index() {
       <Text style={styles.sectionTitle}>Todos</Text>
       <FlatList
         keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={<Text style={styles.listEmpty}>No todos yet</Text>}
         style={styles.container}
-        contentContainerStyle={{ gap: 5 }}
+        contentContainerStyle={styles.listContent}
         data={todos}
         keyExtractor={(todo) => todo.id.toString()}
-        renderItem={({ item }) => {
-          console.log(item.id);
-          return (
-            <View style={styles.item}>
-              <Text style={[styles.todoTitle, item.done && styles.done]}>
-                {item.title}
-              </Text>
-              <AppButton
-                title="Delete"
-                onPress={() => confirmDelete(item)}
-                style={styles.delete}
-              />
-              <AppButton
-                title={item.done ? "Undo" : "Done"}
-                onPress={() => toggleItem(item.id)}
-              />
-            </View>
-          );
-        }}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <Text style={[styles.todoTitle, item.done && styles.done]}>
+              {item.title}
+            </Text>
+            <AppButton
+              title="Delete"
+              onPress={() => confirmDelete(item)}
+              style={styles.delete}
+            />
+            <AppButton
+              title={item.done ? "Undo" : "Done"}
+              onPress={() => toggleItem(item.id)}
+            />
+          </View>
+        )}
       />
       <View style={styles.todoBoxContainer}>
         <TextInput
@@ -125,6 +123,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: { gap: 5, flex: 1 },
+  listContent: { gap: 5 },
+  listEmpty: { fontSize: 10, alignSelf: "center", opacity: 0.5 },
   item: {
     flexDirection: "row",
     alignItems: "center",
