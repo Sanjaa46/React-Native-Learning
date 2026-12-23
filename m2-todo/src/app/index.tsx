@@ -1,5 +1,5 @@
 import { AppButton } from "@/components/app-button";
-import { useHeaderHeight } from "expo-router/build/react-navigation/index.js";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import {
   Alert,
@@ -21,7 +21,7 @@ export default function Index() {
     { id: 2, title: "Fix socket", done: false },
   ]);
   function addItem() {
-    let title = todoTitle.trim();
+    const title = todoTitle.trim();
     if (title.length == 0) {
       return;
     }
@@ -69,7 +69,10 @@ export default function Index() {
       style={styles.main}
     >
       <Text style={styles.sectionTitle}>Todos</Text>
-      <ScrollView style={styles.container}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.container}
+      >
         {todos.map((todo) => (
           <View key={todo.id} style={styles.item}>
             <Text style={[styles.todoTitle, todo.done && styles.done]}>
@@ -96,7 +99,6 @@ export default function Index() {
           style={styles.todoBox}
           onSubmitEditing={addItem}
           returnKeyType="done"
-          keyboardType="default"
         />
         <AppButton title="Add" onPress={addItem} style={styles.addButton} />
       </View>
