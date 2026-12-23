@@ -11,14 +11,15 @@ export default function Index() {
     { id: 2, title: "Fix socket", done: false },
   ]);
   function addItem() {
-    const newTodo: Todo = {
-      id: Date.now(),
-      title: todoTitle,
-      done: false,
-    };
-    if (newTodo.title.length == 0 || newTodo.title == null) {
+    let title = todoTitle.trim();
+    if (title.length == 0) {
       return;
     }
+    const newTodo: Todo = {
+      id: Date.now(),
+      title: title,
+      done: false,
+    };
     setTodos((prev) => [...prev, newTodo]);
     setTodoTitle("");
   }
@@ -112,5 +113,6 @@ const styles = StyleSheet.create({
   todoBox: {
     borderWidth: 1,
     borderRadius: 10,
+    padding: 5,
   },
 });
