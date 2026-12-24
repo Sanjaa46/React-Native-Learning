@@ -1,6 +1,6 @@
+import { primaryColor } from "@/constants/colors";
 import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
-import { headerColor } from "./constants/colors";
 
 export default function RootLayout() {
   return (
@@ -23,6 +23,6 @@ export default function RootLayout() {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: headerColor,
+    backgroundColor: primaryColor,
   },
 });
