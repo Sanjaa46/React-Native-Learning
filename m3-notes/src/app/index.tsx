@@ -1,16 +1,10 @@
 import { Link } from "expo-router";
-import { useState } from "react";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 export default function Index() {
-  const [count, setCount] = useState(0);
   return (
     <View style={styles.container}>
-      <Link href={"/about"}>About</Link>
-      <View>
-        <Text>{count}</Text>
-        <Button title="+" onPress={() => setCount((c) => c + 1)} />
-      </View>
+      <Link href="/about">About</Link>
     </View>
   );
 }
