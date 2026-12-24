@@ -5,19 +5,24 @@ export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: styles.header,
-        headerTintColor: "white",
+        headerShown: false,
       }}
     >
-      <Stack.Screen name="index" options={{ title: "Notes" }} />
-      <Stack.Screen name="about" options={{ title: "About" }} />
-      <Stack.Screen name="notes/archive" options={{ title: "Archive" }} />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen
+        name="notes/archive"
+        options={{
+          title: "Archive",
+          headerShown: true,
+          headerStyle: styles.archiveHeader,
+        }}
+      />
     </Stack>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
+  archiveHeader: {
     backgroundColor: "#084501",
   },
 });
