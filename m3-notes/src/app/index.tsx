@@ -1,9 +1,16 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Link } from "expo-router";
+import { useState } from "react";
+import { Button, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const [count, setCount] = useState(0);
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Link href={"/about"}>About</Link>
+      <View>
+        <Text>{count}</Text>
+        <Button title="+" onPress={() => setCount((c) => c + 1)} />
+      </View>
     </View>
   );
 }
