@@ -78,7 +78,9 @@ export default function Index() {
       keyboardVerticalOffset={headerHeight}
       style={styles.main}
     >
-      <Text style={styles.sectionTitle}>Todos ({visibleTodos.length})</Text>
+      <Text style={styles.sectionTitle}>
+        Todos ({todos.filter((todo) => !todo.done).length})
+      </Text>
       <View style={styles.filterContainer}>
         <AppButton
           title="All"
