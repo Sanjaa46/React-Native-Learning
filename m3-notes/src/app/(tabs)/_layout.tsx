@@ -7,11 +7,17 @@ export default function TabLayout() {
       screenOptions={{
         headerStyle: styles.header,
         headerTintColor: "white",
+        headerShown: false,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Notes" }} />
-      <Tabs.Screen name="about" options={{ title: "About" }} />
-      <Tabs.Screen name="notes/archive" options={{ title: "Archive" }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: "Notes", headerShown: true }}
+      />
+      <Tabs.Screen
+        name="about"
+        options={{ title: "About", headerShown: true }}
+      />
     </Tabs>
   );
 }
