@@ -20,7 +20,7 @@ export default function Index() {
     { id: 1, title: "Buy milk", done: false },
     { id: 2, title: "Fix socket", done: false },
   ]);
-  const [filter, setFilter] = useState<Filter>();
+  const [filter, setFilter] = useState<Filter>("all");
 
   const visibleTodos = getVisibleTodos(todos, filter);
 
@@ -73,7 +73,7 @@ export default function Index() {
       <TodoFilter filter={filter} onPress={setFilter} />
       <FlatList
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={() => TodoListEmpty(filter)}
+        ListEmptyComponent={<TodoListEmpty filter={filter} />}
         style={styles.container}
         contentContainerStyle={styles.listContent}
         data={visibleTodos}

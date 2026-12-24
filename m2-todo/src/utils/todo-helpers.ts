@@ -1,6 +1,6 @@
 import { Filter, Todo } from "@/types/todo";
 
-export function getVisibleTodos(todos: Todo[], filter: Filter = "all") {
+export function getVisibleTodos(todos: Todo[], filter: Filter) {
   if (filter === "active") {
     return todos.filter((todo) => !todo.done);
   } else if (filter === "done") {

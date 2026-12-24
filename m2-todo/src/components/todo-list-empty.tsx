@@ -1,7 +1,7 @@
 import { Filter } from "@/types/todo";
 import { StyleSheet, Text, View } from "react-native";
 
-type TodoListEmptyProps = { filter?: Filter };
+type TodoListEmptyProps = { filter: Filter };
 
 export function TodoListEmpty({ filter }: TodoListEmptyProps) {
   return (

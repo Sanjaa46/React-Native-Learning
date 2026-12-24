@@ -2,7 +2,7 @@ import { AppButton } from "@/components/app-button";
 import { Filter, filters } from "@/types/todo";
 import { StyleSheet, View } from "react-native";
 
-type TodoFilterProps = { filter?: Filter; onPress: (filter: Filter) => void };
+type TodoFilterProps = { filter: Filter; onPress: (filter: Filter) => void };
 
 export function TodoFilter({ filter, onPress }: TodoFilterProps) {
   return (
@@ -26,6 +26,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   activeFilter: {
-    backgroundColor: "lightblue",
+    backgroundColor: "#000897",
   },
 });
