@@ -3,13 +3,17 @@ import { StyleSheet } from "react-native";
 
 export default function RootLayout() {
   return (
-    <Stack screenOptions={{ headerStyle: styles.archiveHeader }}>
+    <Stack
+      screenOptions={{
+        headerStyle: styles.archiveHeader,
+        headerTintColor: "white",
+      }}
+    >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="notes/archive"
         options={{
           title: "Archive",
-          headerTintColor: "white",
         }}
       />
     </Stack>
