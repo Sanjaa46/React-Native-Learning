@@ -5,6 +5,7 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <Link href="/about">About</Link>
+      <Link href="/notes/archive">archive</Link>
     </View>
   );
 }
