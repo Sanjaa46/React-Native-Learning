@@ -6,6 +6,8 @@ export default function Index() {
     <View style={styles.container}>
       <Link href="/about">About</Link>
       <Link href="/notes/archive">Archive</Link>
+      <Link href="/notes/1">Note 1</Link>
+      <Link href="/notes/2">Note 1</Link>
     </View>
   );
 }
