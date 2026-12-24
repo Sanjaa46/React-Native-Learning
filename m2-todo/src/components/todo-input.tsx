@@ -36,7 +36,7 @@ export function TodoInput({ onAdd }: TodoInputProps) {
 
 const styles = StyleSheet.create({
   addButton: { alignSelf: "center" },
-  todoBoxContainer: { flexDirection: "row", margin: 5, gap: 5 },
+  todoBoxContainer: { flexDirection: "row", gap: 5 },
   todoBox: {
     flex: 1,
     borderWidth: 1,

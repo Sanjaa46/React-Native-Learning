@@ -1,5 +1,6 @@
 import { AppButton } from "@/components/app-button";
-import { Filter, filters } from "@/types/todo";
+import { filters } from "@/constants/todo";
+import { Filter } from "@/types/todo";
 import { StyleSheet, View } from "react-native";
 
 type TodoFilterProps = { filter: Filter; onPress: (filter: Filter) => void };
