@@ -1,7 +1,9 @@
-import { AppButton } from "@/components/app-button";
+import { TodoFilter } from "@/components/todo-filter";
 import { TodoInput } from "@/components/todo-input";
 import { TodoItem } from "@/components/todo-item";
-import { Todo } from "@/types/todo";
+import { TodoListEmpty } from "@/components/todo-list-empty";
+import { Filter, Todo } from "@/types/todo";
+import { getVisibleTodos } from "@/utils/todo-helpers";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import {
@@ -10,10 +12,7 @@ import {
   KeyboardAvoidingView,
   StyleSheet,
   Text,
-  View,
 } from "react-native";
-
-type Filter = "all" | "active" | "done";
 
 export default function Index() {
   const headerHeight = useHeaderHeight();
@@ -21,19 +20,9 @@ export default function Index() {
     { id: 1, title: "Buy milk", done: false },
     { id: 2, title: "Fix socket", done: false },
   ]);
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>();
 
-  const visibleTodos = getVisibleTodos(filter);
-
-  function getVisibleTodos(filter: Filter = "all") {
-    if (filter === "active") {
-      return todos.filter((todo) => !todo.done);
-    } else if (filter === "done") {
-      return todos.filter((todo) => todo.done);
-    } else {
-      return todos;
-    }
-  }
+  const visibleTodos = getVisibleTodos(todos, filter);
 
   function addItem(title: string) {
     const todo: Todo = {
@@ -79,44 +68,12 @@ export default function Index() {
       style={styles.main}
     >
       <Text style={styles.sectionTitle}>
-        Todos ({todos.filter((todo) => !todo.done).length})
+        Todos ({getVisibleTodos(todos, "active").length})
       </Text>
-      <View style={styles.filterContainer}>
-        <AppButton
-          title="All"
-          onPress={() => setFilter("all")}
-          style={filter === "all" && styles.activeFilter}
-        />
-        <AppButton
-          title="Active"
-          onPress={() => setFilter("active")}
-          style={filter === "active" && styles.activeFilter}
-        />
-        <AppButton
-          title="Done"
-          onPress={() => setFilter("done")}
-          style={filter === "done" && styles.activeFilter}
-        />
-      </View>
+      <TodoFilter filter={filter} onPress={setFilter} />
       <FlatList
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={() => (
-          <View>
-            <Text
-              style={[
-                styles.listEmpty,
-                filter !== "all" && styles.listEmptyHint,
-              ]}
-            >
-              {filter === "all" ? "No todos yet" : "Nothing here"}
-            </Text>
-            {filter === "all" && (
-              <Text style={[styles.listEmpty, styles.listEmptyHint]}>
-                Type one below and tap Add
-              </Text>
-            )}
-          </View>
-        )}
+        ListEmptyComponent={() => TodoListEmpty(filter)}
         style={styles.container}
         contentContainerStyle={styles.listContent}
         data={visibleTodos}
@@ -138,21 +95,12 @@ const styles = StyleSheet.create({
   main: {
     gap: 20,
     flex: 1,
+    padding: 10,
   },
   sectionTitle: {
     fontSize: 20,
     fontWeight: "bold",
   },
-  filterContainer: {
-    flexDirection: "row",
-    gap: 10,
-    justifyContent: "center",
-  },
-  activeFilter: {
-    backgroundColor: "lightblue",
-  },
   container: { flex: 1 },
   listContent: { gap: 5 },
-  listEmpty: { fontSize: 18, alignSelf: "center", opacity: 0.5 },
-  listEmptyHint: { fontSize: 14 },
 });
