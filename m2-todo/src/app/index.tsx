@@ -1,3 +1,4 @@
+import { AppButton } from "@/components/app-button";
 import { TodoInput } from "@/components/todo-input";
 import { TodoItem } from "@/components/todo-item";
 import { Todo } from "@/types/todo";
@@ -12,12 +13,22 @@ import {
   View,
 } from "react-native";
 
+type Filter = "all" | "active" | "done";
+
 export default function Index() {
   const headerHeight = useHeaderHeight();
   const [todos, setTodos] = useState<Todo[]>([
     { id: 1, title: "Buy milk", done: false },
     { id: 2, title: "Fix socket", done: false },
   ]);
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visibleTodos =
+    filter === "active"
+      ? todos.filter((todo) => !todo.done)
+      : filter === "done"
+        ? todos.filter((todo) => todo.done)
+        : todos;
 
   function addItem(title: string) {
     const todo: Todo = {
@@ -63,6 +74,11 @@ export default function Index() {
       style={styles.main}
     >
       <Text style={styles.sectionTitle}>Todos</Text>
+      <View style={styles.filterContainer}>
+        <AppButton title="All" onPress={() => setFilter("all")} />
+        <AppButton title="Active" onPress={() => setFilter("active")} />
+        <AppButton title="Done" onPress={() => setFilter("done")} />
+      </View>
       <FlatList
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
@@ -75,7 +91,7 @@ export default function Index() {
         }
         style={styles.container}
         contentContainerStyle={styles.listContent}
-        data={todos}
+        data={visibleTodos}
         keyExtractor={(todo) => todo.id.toString()}
         renderItem={({ item }) => (
           <TodoItem
@@ -98,6 +114,11 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: "bold",
+  },
+  filterContainer: {
+    flexDirection: "row",
+    gap: 10,
+    justifyContent: "center",
   },
   container: { flex: 1 },
   listContent: { gap: 5 },

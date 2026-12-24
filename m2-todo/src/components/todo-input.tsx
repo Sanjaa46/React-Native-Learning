@@ -11,7 +11,7 @@ export function TodoInput({ onAdd }: TodoInputProps) {
 
   function addItem() {
     const title = todoTitle.trim();
-    if (title.length == 0) {
+    if (title.length === 0) {
       return;
     }
     onAdd(title);
