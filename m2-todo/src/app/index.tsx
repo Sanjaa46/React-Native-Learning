@@ -23,17 +23,22 @@ export default function Index() {
   ]);
   const [filter, setFilter] = useState<Filter>("all");
 
-  const visibleTodos =
-    filter === "active"
-      ? todos.filter((todo) => !todo.done)
-      : filter === "done"
-        ? todos.filter((todo) => todo.done)
-        : todos;
+  const visibleTodos = getVisibleTodos(filter);
+
+  function getVisibleTodos(filter: Filter = "all") {
+    if (filter === "active") {
+      return todos.filter((todo) => !todo.done);
+    } else if (filter === "done") {
+      return todos.filter((todo) => todo.done);
+    } else {
+      return todos;
+    }
+  }
 
   function addItem(title: string) {
     const todo: Todo = {
       id: Date.now(),
-      title: title,
+      title,
       done: false,
     };
     setTodos((prev) => [...prev, todo]);
@@ -75,20 +80,41 @@ export default function Index() {
     >
       <Text style={styles.sectionTitle}>Todos</Text>
       <View style={styles.filterContainer}>
-        <AppButton title="All" onPress={() => setFilter("all")} />
-        <AppButton title="Active" onPress={() => setFilter("active")} />
-        <AppButton title="Done" onPress={() => setFilter("done")} />
+        <AppButton
+          title="All"
+          onPress={() => setFilter("all")}
+          style={filter === "all" && styles.activeFilter}
+        />
+        <AppButton
+          title="Active"
+          onPress={() => setFilter("active")}
+          style={filter === "active" && styles.activeFilter}
+        />
+        <AppButton
+          title="Done"
+          onPress={() => setFilter("done")}
+          style={filter === "done" && styles.activeFilter}
+        />
       </View>
       <FlatList
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={
+        ListEmptyComponent={() => (
           <View>
-            <Text style={styles.listEmpty}>No todos yet</Text>
-            <Text style={[styles.listEmpty, styles.listEmptyHint]}>
-              Type one below and tap Add
+            <Text
+              style={[
+                styles.listEmpty,
+                filter !== "all" && styles.listEmptyHint,
+              ]}
+            >
+              {filter === "all" ? "No todos yet" : "Nothing here"}
             </Text>
+            {filter === "all" && (
+              <Text style={[styles.listEmpty, styles.listEmptyHint]}>
+                Type one below and tap Add
+              </Text>
+            )}
           </View>
-        }
+        )}
         style={styles.container}
         contentContainerStyle={styles.listContent}
         data={visibleTodos}
@@ -119,6 +145,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
     justifyContent: "center",
+  },
+  activeFilter: {
+    backgroundColor: "lightblue",
   },
   container: { flex: 1 },
   listContent: { gap: 5 },
