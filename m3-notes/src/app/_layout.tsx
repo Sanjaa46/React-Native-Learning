@@ -17,6 +17,12 @@ export default function RootLayout() {
           title: "Archive",
         }}
       />
+      <Stack.Screen
+        name="notes/[id]"
+        options={{
+          title: "Note detail",
+        }}
+      />
     </Stack>
   );
 }

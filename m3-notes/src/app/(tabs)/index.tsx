@@ -1,13 +1,26 @@
+import { Note, notesData } from "@/constants/notes";
 import { Link } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { useState } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const [notes, setNotes] = useState<Note[]>(notesData);
   return (
     <View style={styles.container}>
-      <Link href="/about">About</Link>
       <Link href="/notes/archive">Archive</Link>
-      <Link href="/notes/1">Note 1</Link>
-      <Link href="/notes/2">Note 1</Link>
+      <FlatList
+        keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={<Text>Nothing</Text>}
+        data={notes}
+        keyExtractor={(note) => note.id.toString()}
+        renderItem={({ item }) => (
+          <View>
+            <Link href={`/notes/${item.id}`}>
+              {item.title}: {item.body}
+            </Link>
+          </View>
+        )}
+      />
     </View>
   );
 }
