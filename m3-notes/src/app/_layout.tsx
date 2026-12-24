@@ -1,11 +1,12 @@
 import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
+import { headerColor } from "./constants/colors";
 
 export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: styles.archiveHeader,
+        headerStyle: styles.header,
         headerTintColor: "white",
       }}
     >
@@ -21,7 +22,7 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  archiveHeader: {
-    backgroundColor: "#084501",
+  header: {
+    backgroundColor: headerColor,
   },
 });

@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 import { StyleSheet } from "react-native";
+import { headerColor } from "../constants/colors";
 
 export default function TabLayout() {
   return (
@@ -8,7 +9,6 @@ export default function TabLayout() {
       screenOptions={{
         headerStyle: styles.header,
         headerTintColor: "white",
-        headerShown: true,
         tabBarActiveTintColor: "#084501",
       }}
     >
@@ -44,6 +44,6 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: "#084501",
+    backgroundColor: headerColor,
   },
 });
