@@ -1,4 +1,5 @@
 import { AppButton } from "@/components/app-button";
+import { useNotes } from "@/context/notes-context";
 import { usePreventRemove, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, TextInput, View } from "react-native";
@@ -7,9 +8,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 export default function NewNote() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { addNote } = useNotes();
   const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
 
-  usePreventRemove(title !== "", ({ repeat }) => {
+  usePreventRemove(title !== "" || body !== "", ({ repeat }) => {
     Alert.alert(
       "Quit?",
       "Are you sure? Content will be lost.",
@@ -25,15 +28,38 @@ export default function NewNote() {
     );
   });
 
+  function saveNote() {
+    if (!title.trim() || !body.trim()) {
+      Alert.alert("Missing filed(s)", "Both field must be filled.", [], {
+        cancelable: true,
+      });
+      return;
+    }
+    addNote(title, body);
+    setTitle("");
+    setBody("");
+    router.back();
+  }
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
-      <TextInput
-        value={title}
-        onChangeText={(text) => setTitle(text)}
-        placeholder="Shopping..."
-        style={styles.inputTitle}
-      />
+      <View style={styles.inputContainer}>
+        <TextInput
+          value={title}
+          onChangeText={(text) => setTitle(text)}
+          placeholder="Title"
+          style={styles.input}
+        />
+        <TextInput
+          value={body}
+          onChangeText={(text) => setBody(text)}
+          placeholder="Description"
+          multiline
+          style={styles.input}
+        />
+      </View>
       <View style={styles.buttonContainer}>
+        <AppButton title="save" onPress={saveNote} style={styles.button} />
         <AppButton
           title="Cancel"
           onPress={() => router.back()}
@@ -46,7 +72,8 @@ export default function NewNote() {
 
 const styles = StyleSheet.create({
   container: { padding: 10, flex: 1, justifyContent: "space-between" },
-  inputTitle: {
+  inputContainer: { gap: 20 },
+  input: {
     borderWidth: 1,
     borderColor: "rgba(1, 1, 1, 0.3)",
     padding: 10,

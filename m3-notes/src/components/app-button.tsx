@@ -1,3 +1,4 @@
+import { secondaryColor } from "@/constants/colors";
 import {
   Pressable,
   StyleProp,
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgb(7, 110, 170)",
+    backgroundColor: secondaryColor,
     borderRadius: 5,
   },
   buttonPressed: {
