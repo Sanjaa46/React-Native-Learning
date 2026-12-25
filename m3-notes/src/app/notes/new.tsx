@@ -1,12 +1,18 @@
 import { AppButton } from "@/components/app-button";
 import { usePreventRemove, useRouter } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
-import { Alert, StyleSheet, TextInput, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  Alert,
+  KeyboardAvoidingView,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 
 export default function NewNote() {
+  const headerHeight = useHeaderHeight();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState("");
 
   usePreventRemove(title !== "", ({ repeat }) => {
@@ -26,26 +32,27 @@ export default function NewNote() {
   });
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
-      <TextInput
-        value={title}
-        onChangeText={(text) => setTitle(text)}
-        placeholder="Shopping..."
-        style={styles.inputTitle}
-      />
-      <View style={styles.buttonContainer}>
-        <AppButton
-          title="Save"
-          onPress={() => router.back()}
-          style={styles.button}
+    <KeyboardAvoidingView
+      behavior="padding"
+      keyboardVerticalOffset={headerHeight}
+      style={{ flex: 1 }}
+    >
+      <View style={[styles.container]}>
+        <TextInput
+          value={title}
+          onChangeText={(text) => setTitle(text)}
+          placeholder="Shopping..."
+          style={styles.inputTitle}
         />
-        <AppButton
-          title="Cancel"
-          onPress={() => router.back()}
-          style={styles.button}
-        />
+        <View style={styles.buttonContainer}>
+          <AppButton
+            title="Cancel"
+            onPress={() => router.back()}
+            style={styles.button}
+          />
+        </View>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
