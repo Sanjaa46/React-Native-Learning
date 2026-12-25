@@ -33,6 +33,7 @@ export default function Index() {
           </View>
         )}
       />
+      <Link href="/notes/99">a</Link>
       <AppButton
         title="Pick Random"
         onPress={randomNote}

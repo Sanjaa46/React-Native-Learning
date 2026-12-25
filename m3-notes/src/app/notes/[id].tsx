@@ -13,7 +13,7 @@ export default function Note() {
             title: "Not found",
           }}
         />
-        <Text style={styles.notFound}>Note not found</Text>;
+        <Text style={styles.notFound}>Note not found</Text>
       </View>
     );
   }
@@ -31,7 +31,6 @@ export default function Note() {
 
 const styles = StyleSheet.create({
   container: { padding: 10, gap: 10 },
-  title: { fontSize: 25, fontWeight: "bold" },
   body: { fontSize: 16 },
   notFound: { fontSize: 14, opacity: 0.6 },
 });
