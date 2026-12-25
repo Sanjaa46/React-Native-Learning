@@ -23,6 +23,10 @@ export default function RootLayout() {
           title: "Note detail",
         }}
       />
+      <Stack.Screen
+        name="notes/new"
+        options={{ title: "New Note", presentation: "modal" }}
+      />
     </Stack>
   );
 }

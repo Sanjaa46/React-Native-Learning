@@ -12,7 +12,7 @@ export default function Index() {
   }
   function randomNote() {
     const noteId = pickRandomNote();
-    router.push(`notes/${noteId}`);
+    router.push(`/notes/${noteId}`);
   }
   return (
     <View style={styles.container}>
@@ -38,6 +38,7 @@ export default function Index() {
         onPress={randomNote}
         style={{ alignSelf: "center" }}
       />
+      <Link href="/notes/new">New Note</Link>
     </View>
   );
 }
