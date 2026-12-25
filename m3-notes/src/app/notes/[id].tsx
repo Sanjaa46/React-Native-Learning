@@ -1,10 +1,11 @@
-import { notesData } from "@/constants/notes";
+import { useNote } from "@/context/notes-context";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function Note() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const note = notesData.find((t) => t.id === id);
+  const { notes } = useNote();
+  const note = notes.find((t) => t.id === id);
   if (!note) {
     return (
       <View>

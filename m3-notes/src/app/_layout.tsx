@@ -1,27 +1,30 @@
 import { primaryColor, tintColor } from "@/constants/colors";
+import { NoteProvider } from "@/context/notes-context";
 import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
 
 export default function RootLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: styles.header,
-        headerTintColor: tintColor,
-      }}
-    >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="notes/archive"
-        options={{
-          title: "Archive",
+    <NoteProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: styles.header,
+          headerTintColor: tintColor,
         }}
-      />
-      <Stack.Screen
-        name="notes/new"
-        options={{ title: "New Note", presentation: "modal" }}
-      />
-    </Stack>
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="notes/archive"
+          options={{
+            title: "Archive",
+          }}
+        />
+        <Stack.Screen
+          name="notes/new"
+          options={{ title: "New Note", presentation: "modal" }}
+        />
+      </Stack>
+    </NoteProvider>
   );
 }
 
