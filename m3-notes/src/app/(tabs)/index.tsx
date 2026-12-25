@@ -1,7 +1,7 @@
 import { AppButton } from "@/components/app-button";
-import { secondaryColor } from "@/constants/colors";
+import { secondaryColor, tinColor } from "@/constants/colors";
 import { notesData } from "@/constants/notes";
-import { Link, useRouter } from "expo-router";
+import { Link, Stack, useRouter } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
@@ -16,6 +16,15 @@ export default function Index() {
   }
   return (
     <View style={styles.container}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Link href="/notes/new" style={styles.newButton}>
+              New
+            </Link>
+          ),
+        }}
+      />
       <Link href="/notes/archive" style={styles.archive}>
         Archive
       </Link>
@@ -38,7 +47,6 @@ export default function Index() {
         onPress={randomNote}
         style={{ alignSelf: "center" }}
       />
-      <Link href="/notes/new">New Note</Link>
     </View>
   );
 }
@@ -63,4 +71,5 @@ const styles = StyleSheet.create({
     padding: 10,
     boxShadow: "0 2px 8px rgba(0,0,0,0.75)",
   },
+  newButton: { color: tinColor, padding: 12 },
 });
