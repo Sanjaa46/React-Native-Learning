@@ -1,14 +1,15 @@
 import { AppButton } from "@/components/app-button";
 import { secondaryColor, tintColor } from "@/constants/colors";
-import { notesData } from "@/constants/notes";
+import { useNotes } from "@/context/notes-context";
 import { Link, useRouter } from "expo-router";
 import Tabs from "expo-router/js-tabs";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
+  const { notes } = useNotes();
   function pickRandomNote(): string {
-    const note = notesData[Math.floor(Math.random() * notesData.length)];
+    const note = notes[Math.floor(Math.random() * notes.length)];
     return note.id;
   }
   function randomNote() {
@@ -31,7 +32,7 @@ export default function Index() {
       </Link>
       <FlatList
         ListEmptyComponent={<Text>Nothing</Text>}
-        data={notesData}
+        data={notes}
         contentContainerStyle={styles.list}
         keyExtractor={(note) => note.id.toString()}
         style={{ flex: 1 }}

@@ -10,7 +10,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
   return <NoteContext value={{ notes }}>{children}</NoteContext>;
 }
 
-export function useNote() {
+export function useNotes() {
   const note = useContext(NoteContext);
   if (!note) throw new Error("useNote needs NoteProvider");
   return note;
