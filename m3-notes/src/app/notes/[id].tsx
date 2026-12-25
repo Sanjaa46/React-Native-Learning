@@ -5,13 +5,13 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Note() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const note = notesData.find((t) => t.id === id);
-  if (!note || !Number(id)) {
+  if (!note) {
     return <Text style={styles.notFound}>Note not found</Text>;
   }
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{note?.title}</Text>
-      <Text style={styles.body}>{note?.body}</Text>
+      <Text style={styles.title}>{note.title}</Text>
+      <Text style={styles.body}>{note.body}</Text>
     </View>
   );
 }
