@@ -2,17 +2,14 @@ import { AppButton } from "@/components/app-button";
 import { usePreventRemove, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function NewNote() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState("");
 
-  function discard() {
-    setTitle("");
-    router.back();
-  }
-
-  usePreventRemove(title !== "", () => {
+  usePreventRemove(title !== "", ({ repeat }) => {
     Alert.alert(
       "Quit?",
       "Are you sure? Content will be lost.",
@@ -21,7 +18,7 @@ export default function NewNote() {
         {
           text: "Discard",
           style: "destructive",
-          onPress: discard,
+          onPress: repeat,
         },
       ],
       { cancelable: true },
@@ -29,7 +26,7 @@ export default function NewNote() {
   });
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
       <TextInput
         value={title}
         onChangeText={(text) => setTitle(text)}
@@ -53,7 +50,7 @@ export default function NewNote() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 10 },
+  container: { padding: 10, flex: 1, justifyContent: "space-between" },
   inputTitle: {
     borderWidth: 1,
     borderColor: "rgba(1, 1, 1, 0.3)",
