@@ -1,9 +1,19 @@
+import { AppButton } from "@/components/app-button";
 import { secondaryColor } from "@/constants/colors";
 import { notesData } from "@/constants/notes";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const router = useRouter();
+  function pickRandomNote(): string {
+    const note = notesData[Math.floor(Math.random() * notesData.length)];
+    return note.id;
+  }
+  function randomNote() {
+    const noteId = pickRandomNote();
+    router.push(`notes/${noteId}`);
+  }
   return (
     <View style={styles.container}>
       <Link href="/notes/archive" style={styles.archive}>
@@ -22,6 +32,11 @@ export default function Index() {
             </Link>
           </View>
         )}
+      />
+      <AppButton
+        title="Pick Random"
+        onPress={randomNote}
+        style={{ alignSelf: "center" }}
       />
     </View>
   );

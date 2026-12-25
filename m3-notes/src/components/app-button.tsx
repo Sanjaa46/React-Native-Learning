@@ -1,0 +1,47 @@
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  ViewStyle,
+} from "react-native";
+
+type AppButtonProps = {
+  title: string;
+  onPress: () => void;
+  style?: StyleProp<ViewStyle>;
+};
+
+export function AppButton({ title, onPress, style }: AppButtonProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.button,
+        pressed && styles.buttonPressed,
+        style,
+      ]}
+      android_ripple={{ color: "rgba(255, 255, 255, 0.3)" }}
+    >
+      <Text style={styles.buttonText}>{title}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    paddingHorizontal: 15,
+    minHeight: 48,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "rgb(7, 110, 170)",
+    borderRadius: 5,
+  },
+  buttonPressed: {
+    opacity: 0.6,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 15,
+  },
+});
