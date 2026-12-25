@@ -9,10 +9,12 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function NewNote() {
   const headerHeight = useHeaderHeight();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState("");
 
   usePreventRemove(title !== "", ({ repeat }) => {
@@ -35,7 +37,7 @@ export default function NewNote() {
     <KeyboardAvoidingView
       behavior="padding"
       keyboardVerticalOffset={headerHeight}
-      style={{ flex: 1 }}
+      style={{ flex: 1, paddingBottom: insets.bottom + 10 }}
     >
       <View style={[styles.container]}>
         <TextInput
