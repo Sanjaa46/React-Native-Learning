@@ -1,4 +1,4 @@
-import { primaryColor, tinColor } from "@/constants/colors";
+import { primaryColor, tintColor } from "@/constants/colors";
 import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
 
@@ -7,7 +7,7 @@ export default function RootLayout() {
     <Stack
       screenOptions={{
         headerStyle: styles.header,
-        headerTintColor: tinColor,
+        headerTintColor: tintColor,
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

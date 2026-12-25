@@ -1,4 +1,4 @@
-import { primaryColor, tinColor } from "@/constants/colors";
+import { primaryColor, tintColor } from "@/constants/colors";
 import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 import { StyleSheet } from "react-native";
@@ -8,7 +8,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerStyle: styles.header,
-        headerTintColor: tinColor,
+        headerTintColor: tintColor,
         tabBarActiveTintColor: primaryColor,
       }}
     >
