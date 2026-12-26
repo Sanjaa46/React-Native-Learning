@@ -1,5 +1,4 @@
 import { Note, notesData } from "@/constants/notes";
-import { useRouter } from "expo-router";
 import { createContext, ReactNode, useContext, useState } from "react";
 
 type NoteContextType = {
@@ -12,7 +11,6 @@ const NoteContext = createContext<NoteContextType | null>(null);
 
 export function NoteProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useState<Note[]>(notesData);
-  const router = useRouter();
 
   function addNote(title: string, body: string) {
     const note: Note = {
