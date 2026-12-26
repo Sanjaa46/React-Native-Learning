@@ -30,9 +30,7 @@ export default function NewNote() {
 
   function saveNote() {
     if (!title.trim() || !body.trim()) {
-      Alert.alert("Missing filed(s)", "Both field must be filled.", [], {
-        cancelable: true,
-      });
+      Alert.alert("Missing field(s)", "Both fields must be filled.");
       return;
     }
     addNote(title, body);
@@ -59,7 +57,7 @@ export default function NewNote() {
         />
       </View>
       <View style={styles.buttonContainer}>
-        <AppButton title="save" onPress={saveNote} style={styles.button} />
+        <AppButton title="Save" onPress={saveNote} style={styles.button} />
         <AppButton
           title="Cancel"
           onPress={() => router.back()}
