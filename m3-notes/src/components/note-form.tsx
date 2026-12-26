@@ -4,13 +4,21 @@ import { useState } from "react";
 import { Alert, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type NoteFormProps = { onSave: (title: string, body: string) => void };
+type NoteFormProps = {
+  onSave: (title: string, body: string) => void;
+  initialTitle?: string;
+  initialBody?: string;
+};
 
-export function NoteForm({ onSave }: NoteFormProps) {
+export function NoteForm({
+  onSave,
+  initialTitle = "",
+  initialBody = "",
+}: NoteFormProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
+  const [title, setTitle] = useState(initialTitle);
+  const [body, setBody] = useState(initialBody);
 
   usePreventRemove(title.trim() !== "" || body.trim() !== "", ({ repeat }) => {
     Alert.alert(
@@ -33,9 +41,9 @@ export function NoteForm({ onSave }: NoteFormProps) {
       Alert.alert("Missing field(s)", "Both fields must be filled.");
       return;
     }
-    onSave(title, body);
     setTitle("");
     setBody("");
+    onSave(title, body);
   }
 
   return (

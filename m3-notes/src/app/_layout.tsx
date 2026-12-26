@@ -23,6 +23,13 @@ export default function RootLayout() {
           name="notes/new"
           options={{ title: "New Note", presentation: "modal" }}
         />
+        <Stack.Screen
+          name="notes/edit/[id]"
+          options={{
+            title: "Edit Note",
+            presentation: "modal",
+          }}
+        />
       </Stack>
     </NoteProvider>
   );

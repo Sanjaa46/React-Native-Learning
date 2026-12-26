@@ -5,6 +5,7 @@ type NoteContextType = {
   notes: Note[];
   addNote: (title: string, body: string) => void;
   deleteNote: (id: string) => void;
+  updateNote: (id: string, title: string, body: string) => void;
 };
 
 const NoteContext = createContext<NoteContextType | null>(null);
@@ -24,8 +25,17 @@ export function NoteProvider({ children }: { children: ReactNode }) {
   function deleteNote(id: string) {
     setNotes((prev) => prev.filter((note) => note.id !== id));
   }
+
+  function updateNote(id: string, title: string, body: string) {
+    setNotes((prev) =>
+      prev.map((note) => (note.id == id ? { ...note, title, body } : note)),
+    );
+  }
+
   return (
-    <NoteContext value={{ notes, addNote, deleteNote }}>{children}</NoteContext>
+    <NoteContext value={{ notes, addNote, deleteNote, updateNote }}>
+      {children}
+    </NoteContext>
   );
 }
 
