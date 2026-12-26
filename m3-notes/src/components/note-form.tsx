@@ -19,8 +19,9 @@ export function NoteForm({
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
+  const hasChanges = title !== initialTitle || body !== initialBody;
 
-  usePreventRemove(title.trim() !== "" || body.trim() !== "", ({ repeat }) => {
+  usePreventRemove(hasChanges, ({ repeat }) => {
     Alert.alert(
       "Quit?",
       "Are you sure? Content will be lost.",

@@ -61,7 +61,7 @@ export default function Note() {
           style={styles.button}
         />
         <AppButton
-          title="Update"
+          title="Edit"
           onPress={() => updateNoteHandler(note.id)}
           style={styles.button}
         />

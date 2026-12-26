@@ -28,7 +28,7 @@ export function NoteProvider({ children }: { children: ReactNode }) {
 
   function updateNote(id: string, title: string, body: string) {
     setNotes((prev) =>
-      prev.map((note) => (note.id == id ? { ...note, title, body } : note)),
+      prev.map((note) => (note.id === id ? { ...note, title, body } : note)),
     );
   }
 
