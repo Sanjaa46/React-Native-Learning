@@ -1,9 +1,10 @@
 import { AppButton } from "@/components/app-button";
 import { useNotes } from "@/context/notes-context";
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { Alert, StyleSheet, Text, View } from "react-native";
 
 export default function Note() {
+  const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { notes, deleteNote } = useNotes();
   const note = notes.find((t) => t.id === id);
