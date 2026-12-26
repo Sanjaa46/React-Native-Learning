@@ -1,4 +1,5 @@
 import { AppButton } from "@/components/app-button";
+import { NotFound } from "@/components/not-found";
 import { useNotes } from "@/context/notes-context";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { Alert, StyleSheet, Text, View } from "react-native";
@@ -11,16 +12,7 @@ export default function Note() {
   const { notes, deleteNote } = useNotes();
   const note = notes.find((t) => t.id === id);
   if (!note) {
-    return (
-      <View>
-        <Stack.Screen
-          options={{
-            title: "Not found",
-          }}
-        />
-        <Text style={styles.notFound}>Note not found</Text>
-      </View>
-    );
+    return <NotFound />;
   }
 
   function deleteNoteHandler(id: string) {
@@ -78,5 +70,4 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
   },
-  notFound: { fontSize: 14, opacity: 0.6 },
 });

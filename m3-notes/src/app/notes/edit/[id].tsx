@@ -1,3 +1,4 @@
+import { NotFound } from "@/components/not-found";
 import { NoteForm } from "@/components/note-form";
 import { useNotes } from "@/context/notes-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -9,7 +10,7 @@ export default function Edit() {
   const note = notes.find((t) => t.id === id);
 
   if (!note) {
-    return;
+    return <NotFound />;
   }
 
   function handleUpdate(title: string, body: string) {
