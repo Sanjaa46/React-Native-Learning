@@ -25,7 +25,6 @@ export function NoteProvider({ children }: { children: ReactNode }) {
 
   function deleteNote(id: string) {
     setNotes((prev) => prev.filter((note) => note.id !== id));
-    router.back();
   }
   return <NoteContext value={{ notes, addNote, deleteNote }}>{children}</NoteContext>;
 }

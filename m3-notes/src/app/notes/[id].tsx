@@ -1,7 +1,7 @@
 import { AppButton } from "@/components/app-button";
 import { useNotes } from "@/context/notes-context";
-import { Stack, useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Alert, StyleSheet, Text, View } from "react-native";
 
 export default function Note() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -19,6 +19,26 @@ export default function Note() {
       </View>
     );
   }
+
+  function deleteNoteHandler(id: string) {
+    Alert.alert(
+      "Delete?",
+      "Are you sure? This action cannot be undone.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => {
+            deleteNote(id);
+            router.back();
+          },
+        },
+      ],
+      { cancelable: true },
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Stack.Screen
@@ -27,7 +47,7 @@ export default function Note() {
         }}
       />
       <Text style={styles.body}>{note.body}</Text>
-      <AppButton title="Delete" onPress={() => deleteNote(note.id)} />
+      <AppButton title="Delete" onPress={() => deleteNoteHandler(note.id)} />
     </View>
   );
 }
