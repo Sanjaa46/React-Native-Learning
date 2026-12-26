@@ -3,7 +3,7 @@ import { secondaryColor, tintColor } from "@/constants/colors";
 import { useNotes } from "@/context/notes-context";
 import { Link, useRouter } from "expo-router";
 import Tabs from "expo-router/js-tabs";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
@@ -14,7 +14,7 @@ export default function Index() {
   }
   function randomNote() {
     if (notes.length === 0) {
-      alert("No notes available");
+      Alert.alert("No notes available");
       return;
     }
     const noteId = pickRandomNote();
