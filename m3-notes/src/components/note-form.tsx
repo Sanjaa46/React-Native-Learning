@@ -2,11 +2,13 @@ import { AppButton } from "@/components/app-button";
 import { usePreventRemove, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type NoteFormProps = { onSave: (title: string, body: string) => void };
 
 export function NoteForm({ onSave }: NoteFormProps) {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
@@ -37,7 +39,7 @@ export function NoteForm({ onSave }: NoteFormProps) {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
       <View style={styles.inputContainer}>
         <TextInput
           value={title}

@@ -1,12 +1,9 @@
 import { NoteForm } from "@/components/note-form";
 import { useNotes } from "@/context/notes-context";
 import { useRouter } from "expo-router";
-import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function NewNote() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { addNote } = useNotes();
 
   function saveNote(title: string, body: string) {
@@ -14,9 +11,5 @@ export default function NewNote() {
     router.back();
   }
 
-  return (
-    <View style={{ flex: 1, paddingBottom: insets.bottom + 10 }}>
-      <NoteForm onSave={saveNote} />
-    </View>
-  );
+  return <NoteForm onSave={saveNote} />;
 }
