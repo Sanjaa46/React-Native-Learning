@@ -13,6 +13,10 @@ export default function Index() {
     return note.id;
   }
   function randomNote() {
+    if (notes.length === 0) {
+      alert("No notes available");
+      return;
+    }
     const noteId = pickRandomNote();
     router.push(`/notes/${noteId}`);
   }
