@@ -26,6 +26,16 @@ export function NoteForm({ onSave }: NoteFormProps) {
     );
   });
 
+  function handleSave() {
+    if (!title.trim() || !body.trim()) {
+      Alert.alert("Missing field(s)", "Both fields must be filled.");
+      return;
+    }
+    onSave(title, body);
+    setTitle("");
+    setBody("");
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.inputContainer}>
@@ -44,11 +54,7 @@ export function NoteForm({ onSave }: NoteFormProps) {
         />
       </View>
       <View style={styles.buttonContainer}>
-        <AppButton
-          title="Save"
-          onPress={() => onSave(title, body)}
-          style={styles.button}
-        />
+        <AppButton title="Save" onPress={handleSave} style={styles.button} />
         <AppButton
           title="Cancel"
           onPress={() => router.back()}
