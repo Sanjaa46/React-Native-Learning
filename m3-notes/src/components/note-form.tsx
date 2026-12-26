@@ -19,9 +19,10 @@ export function NoteForm({
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
+  const [saved, setSaved] = useState(false);
   const hasChanges = title !== initialTitle || body !== initialBody;
 
-  usePreventRemove(hasChanges, ({ repeat }) => {
+  usePreventRemove(hasChanges && !saved, ({ repeat }) => {
     Alert.alert(
       "Quit?",
       "Are you sure? Content will be lost.",
@@ -42,8 +43,7 @@ export function NoteForm({
       Alert.alert("Missing field(s)", "Both fields must be filled.");
       return;
     }
-    setTitle("");
-    setBody("");
+    setSaved(true);
     onSave(title, body);
   }
 
