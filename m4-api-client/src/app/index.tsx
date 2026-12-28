@@ -5,11 +5,10 @@ import { StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   const [count, setCount] = useState(0);
-  console.log("A");
   useEffect(() => {
-    console.log("B");
-  }, []);
-  console.log("C");
+    console.log("start", count);
+    return () => console.log("stop", count);
+  }, [count]);
   return (
     <View style={styles.container}>
       <Text>{count}</Text>
