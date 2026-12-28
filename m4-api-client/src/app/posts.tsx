@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Posts() {
-  const [posts, setPosts] = useState<PostsList | null>([]);
+  const [posts, setPosts] = useState<PostsList>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>("");
 
