@@ -10,7 +10,7 @@ export default function Posts() {
   useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await fetch("http://10.0.2.2:5000/notes");
+        const response = await fetch("http://127.0.0.1:5000/notes");
         if (!response.ok) {
           throw new Error("Failed to fetch posts");
         }
