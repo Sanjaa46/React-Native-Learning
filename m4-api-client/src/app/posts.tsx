@@ -27,30 +27,26 @@ export default function Posts() {
     loadPosts();
   }, []);
 
+  if (isLoading) {
+    return <ActivityIndicator size="large" />;
+  }
+
+  if (errorMessage) {
+    return <Text>{errorMessage}</Text>;
+  }
+
   return (
     <View style={{ flex: 1 }}>
-      {(() => {
-        if (isLoading) {
-          return <ActivityIndicator size="large" />;
-        }
-
-        if (errorMessage) {
-          return <Text>{errorMessage}</Text>;
-        }
-
-        return (
-          <FlatList
-            data={posts}
-            keyExtractor={(post) => post.id.toString()}
-            ListEmptyComponent={<Text>No posts</Text>}
-            renderItem={({ item }) => (
-              <View>
-                <Text>{item.title}</Text>
-              </View>
-            )}
-          />
-        );
-      })()}
+      <FlatList
+        data={posts}
+        keyExtractor={(post) => post.id.toString()}
+        ListEmptyComponent={<Text>No posts</Text>}
+        renderItem={({ item }) => (
+          <View>
+            <Text>{item.title}</Text>
+          </View>
+        )}
+      />
     </View>
   );
 }
