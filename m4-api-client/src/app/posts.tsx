@@ -15,12 +15,9 @@ export default function Posts() {
         );
         const data: PostsList = await response.json();
         setPosts(data);
-        if (!posts) {
-          setErrorMessage("No posts");
-        }
-        setIsLoading(false);
       } catch (e) {
         setErrorMessage("Could not load posts");
+      } finally {
         setIsLoading(false);
       }
     }
@@ -35,7 +32,7 @@ export default function Posts() {
         <FlatList
           data={posts}
           keyExtractor={(post) => post.id.toString()}
-          ListEmptyComponent={<Text>{errorMessage}</Text>}
+          ListEmptyComponent={<Text>No posts</Text>}
           renderItem={({ item }) => (
             <View>
               <Text>{item.title}</Text>
