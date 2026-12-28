@@ -1,9 +1,20 @@
-import { Text, View, StyleSheet } from "react-native";
+import { AppButton } from "@/components/app-button";
+import { Link } from "expo-router";
+import { useEffect, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const [count, setCount] = useState(0);
+  console.log("A");
+  useEffect(() => {
+    console.log("B");
+  }, []);
+  console.log("C");
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text>{count}</Text>
+      <AppButton title="+1" onPress={() => setCount((prev) => prev + 1)} />
+      <Link href={"/timer"}>Timer</Link>
     </View>
   );
 }
