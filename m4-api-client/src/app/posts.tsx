@@ -1,5 +1,5 @@
 import { API_URL } from "@/constants/api";
-import { PostsList } from "@/constants/post";
+import { PostsList } from "@/types/post";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
