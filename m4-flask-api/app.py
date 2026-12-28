@@ -9,7 +9,7 @@ def note():
         {"id": 2, "title": "This is note 2", "body": "This is body of note 2 notes"},
         {"id": 3, "title": "This is note 3", "body": "This is body of note 3 notes"},
     ]
-    return jsonify(notes, 200, {"Access-Control-Allow-Origin": "http://localhost:8081"})
+    return jsonify(notes)
 
 def create_app() -> Flask:
     app = Flask(__name__)
