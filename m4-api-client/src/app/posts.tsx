@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, Text, View } from "react-native";
 export default function Posts() {
   const [posts, setPosts] = useState<PostsList>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadPosts() {
@@ -26,20 +26,28 @@ export default function Posts() {
 
   return (
     <View style={{ flex: 1 }}>
-      {isLoading ? (
-        <ActivityIndicator size="large" />
-      ) : (
-        <FlatList
-          data={posts}
-          keyExtractor={(post) => post.id.toString()}
-          ListEmptyComponent={<Text>No posts</Text>}
-          renderItem={({ item }) => (
-            <View>
-              <Text>{item.title}</Text>
-            </View>
-          )}
-        />
-      )}
+      {(() => {
+        if (isLoading) {
+          return <ActivityIndicator size="large" />;
+        }
+
+        if (errorMessage) {
+          return <Text>{errorMessage}</Text>;
+        }
+
+        return (
+          <FlatList
+            data={posts}
+            keyExtractor={(post) => post.id.toString()}
+            ListEmptyComponent={<Text>No posts</Text>}
+            renderItem={({ item }) => (
+              <View>
+                <Text>{item.title}</Text>
+              </View>
+            )}
+          />
+        );
+      })()}
     </View>
   );
 }
