@@ -10,9 +10,7 @@ export default function Posts() {
   useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts",
-        );
+        const response = await fetch("http://10.0.2.2:5000/notes");
         if (!response.ok) {
           throw new Error("Failed to fetch posts");
         }
