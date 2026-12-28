@@ -14,6 +14,7 @@ export default function Index() {
       <Text>{count}</Text>
       <AppButton title="+1" onPress={() => setCount((prev) => prev + 1)} />
       <Link href={"/timer"}>Timer</Link>
+      <Link href={"/posts"}>Posts</Link>
     </View>
   );
 }
