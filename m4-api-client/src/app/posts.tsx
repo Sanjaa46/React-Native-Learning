@@ -15,18 +15,16 @@ export default function Posts() {
         );
         const data: PostsList = await response.json();
         setPosts(data);
-        setIsLoading(false);
         if (!posts) {
           setErrorMessage("No posts");
-          setPosts([]);
         }
+        setIsLoading(false);
       } catch (e) {
         setErrorMessage("Could not load posts");
         setIsLoading(false);
       }
     }
     loadPosts();
-    console.log("3");
   }, []);
 
   return (
