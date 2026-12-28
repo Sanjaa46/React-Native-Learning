@@ -3,7 +3,11 @@ import { Text, View } from "react-native";
 
 export default function Timer() {
   useEffect(() => {
-    setInterval(() => console.log("tick"), 1000);
+    const id = setInterval(() => console.log("tick"), 1000);
+    return () => {
+      console.log("stop");
+      clearInterval(id);
+    };
   }, []);
   return (
     <View>
