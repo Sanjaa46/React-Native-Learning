@@ -42,3 +42,8 @@ desktop.ini
 
 # ===== TypeScript =====
 *.tsbuildinfo
+
+
+# ===== Python =====
+.venv/
+__pycache__/
