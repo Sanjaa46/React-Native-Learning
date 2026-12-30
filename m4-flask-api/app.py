@@ -1,21 +1,53 @@
-from flask import Flask, Blueprint, jsonify, Response
+from flask import Flask, Blueprint, jsonify, Response, request
+import time
 
 bp = Blueprint("core", __name__, url_prefix="/")
 
+notes = [
+    {"id": 1, "title": "Hello, World!", "body": "This is body of Hello world notes"},
+    {"id": 2, "title": "This is note 2", "body": "This is body of note 2 notes"},
+    {"id": 3, "title": "This is note 3", "body": "This is body of note 3 notes"},
+]
+
+
 @bp.get("/notes")
-def note():
-    notes = [
-        {"id": 1, "title": "Hello, World!", "body": "This is body of Hello world notes"},
-        {"id": 2, "title": "This is note 2", "body": "This is body of note 2 notes"},
-        {"id": 3, "title": "This is note 3", "body": "This is body of note 3 notes"},
-    ]
+def get_notes():
+    time.sleep(3)
     return jsonify(notes)
+
+
+@bp.post("/notes")
+def create_note():
+    data = request.get_json()
+
+    if not data:
+        return jsonify({"error": "Request body is required"}), 400
+
+    title = data.get("title")
+    body = data.get("body")
+
+    if not title or not body:
+        return jsonify({"error": "Title and body are required"}), 400
+
+    new_note = {
+        "id": max((note["id"] for note in notes), default=0) + 1,
+        "title": title,
+        "body": body,
+    }
+
+    notes.append(new_note)
+
+    return jsonify(new_note), 201
+
 
 def create_app() -> Flask:
     app = Flask(__name__)
+
     @app.after_request
     def add_cors_header(response: Response) -> Response:
         response.headers["Access-Control-Allow-Origin"] = "http://localhost:8081"
         return response
+
     app.register_blueprint(bp)
+
     return app

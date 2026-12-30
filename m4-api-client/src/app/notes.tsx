@@ -16,6 +16,7 @@ export default function Notes() {
   return (
     <View style={{ flex: 1 }}>
       <AppButton title="Refresh" onPress={() => refetch()} />
+      {isRefetching ? <Text>Refreshing...</Text> : null}
       <FlatList
         data={notes}
         keyExtractor={(note) => note.id.toString()}
