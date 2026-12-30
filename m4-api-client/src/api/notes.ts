@@ -10,21 +10,19 @@ export async function getNotes(): Promise<Note[]> {
   return data;
 }
 
-export async function createNote(
-  newNote: CreateNoteRequest,
-): Promise<Note | null> {
+export async function createNote(newNote: CreateNoteRequest): Promise<Note> {
   const response = await fetch(`${API_URL}/notes`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newNote),
   });
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch notes");
-  }
-
   if (response.status === 400) {
     throw new Error("Missin required fields");
+  }
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch notes");
   }
 
   const createdNote: Note = await response.json();
