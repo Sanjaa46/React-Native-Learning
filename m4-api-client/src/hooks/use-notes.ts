@@ -1,8 +1,13 @@
 import { getNotes } from "@/api/notes";
-import { useFetch } from "@/hooks/use-fetch";
+import { useQuery } from "@tanstack/react-query";
 
 export function useNotes() {
-  const { data, isLoading, errorMessage } = useFetch(getNotes);
+  const { data, isPending, error } = useQuery({
+    queryKey: ["notes"],
+    queryFn: getNotes,
+  });
   const notes = data ?? [];
+  const errorMessage = error?.message;
+  const isLoading = isPending;
   return { notes, isLoading, errorMessage };
 }
