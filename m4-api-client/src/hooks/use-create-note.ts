@@ -1,6 +1,10 @@
 import { createNote } from "@/api/notes";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateNote() {
-  return useMutation({ mutationFn: createNote });
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createNote,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notes"] }),
+  });
 }
