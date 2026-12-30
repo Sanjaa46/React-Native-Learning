@@ -1,21 +1,17 @@
-import { API_URL } from "@/constants/api";
-import { PostsList } from "@/types/post";
+import { getNotes } from "@/api/notes";
+import { Note } from "@/types/note";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Posts() {
-  const [posts, setPosts] = useState<PostsList>([]);
+  const [posts, setPosts] = useState<Note[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await fetch(`${API_URL}/notes`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch posts");
-        }
-        const data: PostsList = await response.json();
+        const data = await getNotes();
         setPosts(data);
       } catch (e) {
         setErrorMessage("Could not load posts");
