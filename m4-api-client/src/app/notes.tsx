@@ -1,9 +1,15 @@
 import { AppButton } from "@/components/app-button";
+import { useCreateNote } from "@/hooks/use-create-note";
 import { useNotes } from "@/hooks/use-notes";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Notes() {
   const { notes, isLoading, errorMessage, refetch, isRefetching } = useNotes();
+  const { mutate } = useCreateNote();
+
+  function handleCreate() {
+    mutate({ title: "Title of note", body: "Body of the newest note" });
+  }
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
@@ -15,7 +21,18 @@ export default function Notes() {
 
   return (
     <View style={{ flex: 1 }}>
-      <AppButton title="Refresh" onPress={() => refetch()} />
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        <AppButton
+          title="Refresh"
+          onPress={() => refetch()}
+          style={{ flex: 1 }}
+        />
+        <AppButton
+          title="Create Note"
+          onPress={handleCreate}
+          style={{ flex: 1 }}
+        />
+      </View>
       {isRefetching ? <Text>Refreshing...</Text> : null}
       <FlatList
         data={notes}
