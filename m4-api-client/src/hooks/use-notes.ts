@@ -1,25 +1,8 @@
 import { getNotes } from "@/api/notes";
-import { Note } from "@/types/note";
-import { useEffect, useState } from "react";
+import { useFetch } from "@/hooks/use-fetch";
 
 export function useNotes() {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function loadNotes() {
-      try {
-        const data = await getNotes();
-        setNotes(data);
-      } catch (e) {
-        setErrorMessage("Could not load notes");
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadNotes();
-  }, []);
-
+  const { data, isLoading, errorMessage } = useFetch(getNotes);
+  const notes = data ?? [];
   return { notes, isLoading, errorMessage };
 }
