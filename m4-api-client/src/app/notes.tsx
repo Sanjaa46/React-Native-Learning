@@ -1,26 +1,8 @@
-import { getNotes } from "@/api/notes";
-import { Note } from "@/types/note";
-import { useEffect, useState } from "react";
+import { useNotes } from "@/hooks/use-notes";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Notes() {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function loadNotes() {
-      try {
-        const data = await getNotes();
-        setNotes(data);
-      } catch (e) {
-        setErrorMessage("Could not load notes");
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadNotes();
-  }, []);
+  const { notes, isLoading, errorMessage } = useNotes();
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
