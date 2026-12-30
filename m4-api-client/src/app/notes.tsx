@@ -3,23 +3,23 @@ import { Note } from "@/types/note";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
-export default function Posts() {
-  const [posts, setPosts] = useState<Note[]>([]);
+export default function Notes() {
+  const [notes, setNotes] = useState<Note[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    async function loadPosts() {
+    async function loadNotes() {
       try {
         const data = await getNotes();
-        setPosts(data);
+        setNotes(data);
       } catch (e) {
-        setErrorMessage("Could not load posts");
+        setErrorMessage("Could not load notes");
       } finally {
         setIsLoading(false);
       }
     }
-    loadPosts();
+    loadNotes();
   }, []);
 
   if (isLoading) {
@@ -33,9 +33,9 @@ export default function Posts() {
   return (
     <View style={{ flex: 1 }}>
       <FlatList
-        data={posts}
-        keyExtractor={(post) => post.id.toString()}
-        ListEmptyComponent={<Text>No posts</Text>}
+        data={notes}
+        keyExtractor={(note) => note.id.toString()}
+        ListEmptyComponent={<Text>No notes</Text>}
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
