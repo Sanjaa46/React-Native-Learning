@@ -1,8 +1,9 @@
+import { AppButton } from "@/components/app-button";
 import { useNotes } from "@/hooks/use-notes";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Notes() {
-  const { notes, isLoading, errorMessage } = useNotes();
+  const { notes, isLoading, errorMessage, refetch, isRefetching } = useNotes();
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
@@ -14,10 +15,13 @@ export default function Notes() {
 
   return (
     <View style={{ flex: 1 }}>
+      <AppButton title="Refresh" onPress={() => refetch()} />
       <FlatList
         data={notes}
         keyExtractor={(note) => note.id.toString()}
         ListEmptyComponent={<Text>No notes</Text>}
+        onRefresh={refetch}
+        refreshing={isRefetching}
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
