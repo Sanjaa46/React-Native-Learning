@@ -1,10 +1,12 @@
 import { AppButton } from "@/components/app-button";
 import { useCreateNote } from "@/hooks/use-create-note";
 import { useNotes } from "@/hooks/use-notes";
+import { useRouter } from "expo-router";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Notes() {
   const { notes, isLoading, errorMessage, refetch, isRefetching } = useNotes();
+  const router = useRouter();
   const { mutate } = useCreateNote();
 
   function handleCreate() {
@@ -29,7 +31,7 @@ export default function Notes() {
         />
         <AppButton
           title="Create Note"
-          onPress={handleCreate}
+          onPress={() => router.push("/notes/new")}
           style={{ flex: 1 }}
         />
       </View>
