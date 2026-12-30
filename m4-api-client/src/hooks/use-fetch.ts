@@ -17,7 +17,7 @@ export function useFetch<T>(load: () => Promise<T>) {
       }
     }
     loadData();
-  }, []);
+  }, [load]);
 
   return { data, isLoading, errorMessage };
 }
