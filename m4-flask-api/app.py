@@ -12,7 +12,6 @@ notes = [
 
 @bp.get("/notes")
 def get_notes():
-    time.sleep(3)
     return jsonify(notes)
 
 
