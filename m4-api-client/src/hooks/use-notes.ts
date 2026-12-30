@@ -5,6 +5,7 @@ export function useNotes() {
   const { data, isPending, error } = useQuery({
     queryKey: ["notes"],
     queryFn: getNotes,
+    staleTime: 60 * 1000,
   });
   const notes = data ?? [];
   const errorMessage = error?.message;
