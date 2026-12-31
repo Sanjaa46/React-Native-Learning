@@ -1,14 +1,18 @@
 import { NoteForm } from "@/components/note-form";
 import { useNote } from "@/hooks/use-note";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 
 export default function EditNote() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { note, isLoading } = useNote(id);
+  const { note, isLoading, errorMessage } = useNote(id);
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
+  }
+
+  if (errorMessage) {
+    return <Text>{errorMessage}</Text>;
   }
 
   return (
