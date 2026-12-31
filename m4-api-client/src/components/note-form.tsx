@@ -25,21 +25,15 @@ export function NoteForm({
   const [body, setBody] = useState(initialBody);
   const [error, setError] = useState("");
 
-  if (errorMessage !== "") {
-    setError(errorMessage);
-  }
+  const message = error || errorMessage;
 
   function handleSave() {
-    if (!title.trim() || !body.trim()) {
-      setError("Missing fields");
-      return;
-    }
-    onSave(title, body);
+    onSave(title.trim(), body.trim());
   }
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {message ? <Text style={styles.error}>{message}</Text> : null}
       <View style={styles.inputContainer}>
         <TextInput
           value={title}
@@ -57,7 +51,7 @@ export function NoteForm({
       </View>
       <View style={styles.buttonContainer}>
         <AppButton
-          title="Save"
+          title={isSaving ? "Saving..." : "Save"}
           onPress={handleSave}
           style={styles.button}
           disabled={isSaving}
