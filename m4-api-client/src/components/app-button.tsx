@@ -11,17 +11,25 @@ type AppButtonProps = {
   title: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  disabled?: boolean;
 };
 
-export function AppButton({ title, onPress, style }: AppButtonProps) {
+export function AppButton({
+  title,
+  onPress,
+  style,
+  disabled = false,
+}: AppButtonProps) {
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         pressed && styles.buttonPressed,
+        disabled && styles.buttonPressed,
         style,
       ]}
+      disabled={disabled}
       android_ripple={{ color: "rgba(255, 255, 255, 0.3)" }}
     >
       <Text style={styles.buttonText}>{title}</Text>

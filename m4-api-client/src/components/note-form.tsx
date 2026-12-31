@@ -8,18 +8,26 @@ type NoteFormProps = {
   onSave: (title: string, body: string) => void;
   initialTitle?: string;
   initialBody?: string;
+  isSaving?: boolean;
+  errorMessage?: string;
 };
 
 export function NoteForm({
   onSave,
   initialTitle = "",
   initialBody = "",
+  isSaving = false,
+  errorMessage = "",
 }: NoteFormProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
   const [error, setError] = useState("");
+
+  if (errorMessage !== "") {
+    setError(errorMessage);
+  }
 
   function handleSave() {
     if (!title.trim() || !body.trim()) {
@@ -48,7 +56,12 @@ export function NoteForm({
         />
       </View>
       <View style={styles.buttonContainer}>
-        <AppButton title="Save" onPress={handleSave} style={styles.button} />
+        <AppButton
+          title="Save"
+          onPress={handleSave}
+          style={styles.button}
+          disabled={isSaving}
+        />
         <AppButton
           title="Cancel"
           onPress={() => router.back()}

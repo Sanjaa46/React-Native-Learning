@@ -4,11 +4,17 @@ import { useRouter } from "expo-router";
 
 export default function NewNote() {
   const router = useRouter();
-  const { mutate } = useCreateNote();
+  const { mutate, isPending, error } = useCreateNote();
 
   function saveNote(title: string, body: string) {
     mutate({ title, body }, { onSuccess: () => router.back() });
   }
 
-  return <NoteForm onSave={saveNote} />;
+  return (
+    <NoteForm
+      onSave={saveNote}
+      isSaving={isPending}
+      errorMessage={error?.message}
+    />
+  );
 }

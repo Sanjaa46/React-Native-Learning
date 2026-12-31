@@ -9,10 +9,6 @@ export default function Notes() {
   const router = useRouter();
   const { mutate } = useCreateNote();
 
-  function handleCreate() {
-    mutate({ title: "Title of note", body: "Body of the newest note" });
-  }
-
   if (isLoading) {
     return <ActivityIndicator size="large" />;
   }
