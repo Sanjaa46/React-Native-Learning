@@ -31,6 +31,7 @@ export function NoteForm({
     setError("");
     if (!title.trim() || !body.trim()) {
       setError("Missing required fields");
+      return;
     }
     onSave(title.trim(), body.trim());
   }
