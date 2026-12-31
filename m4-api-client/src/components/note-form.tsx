@@ -1,7 +1,7 @@
 import { AppButton } from "@/components/app-button";
-import { usePreventRemove, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type NoteFormProps = {
@@ -19,36 +19,19 @@ export function NoteForm({
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
-  const [saved, setSaved] = useState(false);
-  const hasChanges = title !== initialTitle || body !== initialBody;
-
-  usePreventRemove(hasChanges && !saved, ({ repeat }) => {
-    Alert.alert(
-      "Quit?",
-      "Are you sure? Content will be lost.",
-      [
-        { text: "Keep editing", style: "cancel" },
-        {
-          text: "Discard",
-          style: "destructive",
-          onPress: repeat,
-        },
-      ],
-      { cancelable: true },
-    );
-  });
+  const [error, setError] = useState("");
 
   function handleSave() {
     if (!title.trim() || !body.trim()) {
-      Alert.alert("Missing field(s)", "Both fields must be filled.");
+      setError("Missing fields");
       return;
     }
-    setSaved(true);
     onSave(title, body);
   }
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
       <View style={styles.inputContainer}>
         <TextInput
           value={title}
@@ -87,4 +70,10 @@ const styles = StyleSheet.create({
   },
   buttonContainer: { flexDirection: "row", gap: 5, padding: 10 },
   button: { flex: 1 },
+  error: {
+    opacity: 0.6,
+    alignSelf: "center",
+    height: 30,
+    backgroundColor: "gray",
+  },
 });
