@@ -28,7 +28,11 @@ export function NoteForm({
   const message = error || errorMessage;
 
   function handleSave() {
-    onSave(title.trim(), body.trim());
+    setError("");
+    if (!title.trim() || body.trim()) {
+      setError("Missing required fields");
+    }
+    onSave(title, body);
   }
 
   return (
