@@ -40,6 +40,10 @@ export async function getNote(id: string): Promise<Note> {
     throw new Error("Note ID is required");
   }
 
+  if (!response.ok) {
+    throw new Error("Failed to fetch note");
+  }
+
   const note: Note = await response.json();
   return note;
 }

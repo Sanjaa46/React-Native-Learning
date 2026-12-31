@@ -29,10 +29,10 @@ export function NoteForm({
 
   function handleSave() {
     setError("");
-    if (!title.trim() || body.trim()) {
+    if (!title.trim() || !body.trim()) {
       setError("Missing required fields");
     }
-    onSave(title, body);
+    onSave(title.trim(), body.trim());
   }
 
   return (
