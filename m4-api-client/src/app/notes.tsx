@@ -1,6 +1,6 @@
 import { AppButton } from "@/components/app-button";
 import { useNotes } from "@/hooks/use-notes";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function Notes() {
@@ -38,7 +38,7 @@ export default function Notes() {
         refreshing={isRefetching}
         renderItem={({ item }) => (
           <View>
-            <Text>{item.title}</Text>
+            <Link href={`/notes/${item.id}`}>{item.title}</Link>
           </View>
         )}
       />

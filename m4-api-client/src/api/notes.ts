@@ -28,3 +28,18 @@ export async function createNote(newNote: CreateNoteRequest): Promise<Note> {
   const createdNote: Note = await response.json();
   return createdNote;
 }
+
+export async function getNote(id: string): Promise<Note> {
+  const response = await fetch(`${API_URL}/notes/${id}`);
+
+  if (response.status === 404) {
+    throw new Error("Note not found");
+  }
+
+  if (response.status === 400) {
+    throw new Error("Note ID is required");
+  }
+
+  const note: Note = await response.json();
+  return note;
+}

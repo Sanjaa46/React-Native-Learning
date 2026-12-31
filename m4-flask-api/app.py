@@ -39,6 +39,22 @@ def create_note():
     return jsonify(new_note), 201
 
 
+@bp.get("/notes/<id>")
+def get_note(id):
+    if not id:
+        return jsonify({"error": "Note ID is required"}), 400
+    
+    note = None
+    
+    for n in notes:
+        if n["id"] == int(id):
+            note = n
+
+    if not note:
+        return jsonify({"error": "Note not found"}), 404
+
+    return jsonify(note), 200
+
 def create_app() -> Flask:
     app = Flask(__name__)
 
