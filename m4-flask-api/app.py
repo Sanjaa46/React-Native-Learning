@@ -33,7 +33,6 @@ def create_note():
         "title": title,
         "body": body,
     }
-    time.sleep(3)
     notes.append(new_note)
 
     return jsonify(new_note), 201

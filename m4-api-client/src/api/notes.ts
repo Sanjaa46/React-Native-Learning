@@ -18,11 +18,11 @@ export async function createNote(newNote: CreateNoteRequest): Promise<Note> {
   });
 
   if (response.status === 400) {
-    throw new Error("Missin required fields");
+    throw new Error("Missing required fields");
   }
 
   if (!response.ok) {
-    throw new Error("Failed to fetch notes");
+    throw new Error("Failed to create notes");
   }
 
   const createdNote: Note = await response.json();
@@ -84,7 +84,7 @@ export async function deleteNote(id: string): Promise<void> {
     method: "DELETE",
   });
 
-  if (response.status == 404) {
+  if (response.status === 404) {
     throw new Error("Note not found");
   }
 
