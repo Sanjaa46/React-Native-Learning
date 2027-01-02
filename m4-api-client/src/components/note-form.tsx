@@ -72,7 +72,7 @@ export function NoteForm({
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 10, flex: 1, justifyContent: "space-between" },
+  container: { padding: 10 },
   inputContainer: { gap: 20 },
   input: {
     borderWidth: 1,
