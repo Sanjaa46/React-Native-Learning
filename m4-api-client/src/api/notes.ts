@@ -78,3 +78,17 @@ export async function updateNote({
 
   return data;
 }
+
+export async function deleteNote(id: string): Promise<void> {
+  const response = await fetch(`${API_URL}/notes/${id}`, {
+    method: "DELETE",
+  });
+
+  if (response.status == 404) {
+    throw new Error("Note not found");
+  }
+
+  if (!response.ok) {
+    throw new Error("Failed to delete note");
+  }
+}
