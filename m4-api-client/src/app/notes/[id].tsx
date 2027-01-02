@@ -2,7 +2,7 @@ import { AppButton } from "@/components/app-button";
 import { useDeleteNote } from "@/hooks/use-delete-note";
 import { useNote } from "@/hooks/use-note";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 export default function Note() {
@@ -21,6 +21,12 @@ export default function Note() {
   function handleDelete() {
     mutate(id, { onSuccess: () => router.back() });
   }
+
+  useEffect(() => {
+    if (failedMessage) {
+      setIsPopupOpen(false);
+    }
+  }, [failedMessage]);
 
   return (
     <View style={styles.container}>

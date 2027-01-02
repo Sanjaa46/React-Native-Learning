@@ -11,7 +11,7 @@ export default function Notes() {
     return <ActivityIndicator size="large" />;
   }
 
-  if (errorMessage) {
+  if (errorMessage && notes.length === 0) {
     return <Text>{errorMessage}</Text>;
   }
 
@@ -30,6 +30,7 @@ export default function Notes() {
         />
       </View>
       {isRefetching ? <Text>Refreshing...</Text> : null}
+      {errorMessage ? <Text>{errorMessage}</Text> : null}
       <FlatList
         data={notes}
         keyExtractor={(note) => note.id.toString()}
