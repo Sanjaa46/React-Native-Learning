@@ -83,6 +83,21 @@ def update_note(id):
 
     return note
 
+@bp.delete("/notes/<int:id>")
+def delete_note(id):
+    note = None
+    for n in notes:
+        if n["id"] == id:
+            note = n
+
+    if not note:
+        return jsonify({"error": "Note not found"}), 404
+
+    notes.remove(note)
+
+
+    return "", 204
+
 def create_app() -> Flask:
     app = Flask(__name__)
 
