@@ -10,7 +10,9 @@ export default function Note() {
   const { note, errorMessage, isLoading, refetch, isRefetching } = useNote(id);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const router = useRouter();
-  const { mutate } = useDeleteNote(id);
+  const { mutate, isPending, error } = useDeleteNote(id);
+
+  const failedMessage = error?.message || errorMessage;
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
@@ -23,7 +25,7 @@ export default function Note() {
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: note?.title }} />
-      {errorMessage ? <Text style={styles.error}>{errorMessage}</Text> : null}
+      {failedMessage ? <Text style={styles.error}>{failedMessage}</Text> : null}
       {isRefetching ? <Text>Refreshing...</Text> : null}
       <Text style={styles.body}>{note?.body}</Text>
       <View style={styles.buttons}>
@@ -62,7 +64,8 @@ export default function Note() {
               onPress={() => setIsPopupOpen(false)}
             />
             <AppButton
-              title="Yes"
+              title={isPending ? "Deleting..." : "Yes"}
+              disabled={isPending}
               style={styles.deleteButton}
               onPress={handleDelete}
             />
