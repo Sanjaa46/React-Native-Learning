@@ -55,6 +55,34 @@ def get_note(id):
 
     return jsonify(note), 200
 
+
+@bp.put("/notes/<id>")
+def update_note(id):
+    data = request.get_json()
+    
+    if not data:
+        return jsonify({"error": "Request body is required"}), 400
+
+    title = data.get("title")
+    body = data.get("body")
+
+    if not title or not body:
+        return jsonify({"error": "Missing required fields"}), 400
+    
+    note = None
+    
+    for n in notes:
+        if n["id"] == int(id):
+            note = n
+
+    if not note:
+        return jsonify({"error": "Note not found"}), 404
+
+    note["title"] = title
+    note["body"] = body
+
+    return note
+
 def create_app() -> Flask:
     app = Flask(__name__)
 
@@ -62,7 +90,7 @@ def create_app() -> Flask:
     def add_cors_header(response: Response) -> Response:
         response.headers["Access-Control-Allow-Origin"] = "http://localhost:8081"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type"
-        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS, DELETE"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS, DELETE"
         return response
 
     app.register_blueprint(bp)
