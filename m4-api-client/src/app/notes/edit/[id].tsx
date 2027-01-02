@@ -8,7 +8,7 @@ export default function EditNote() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { note, isLoading, errorMessage } = useNote(id);
   const router = useRouter();
-  const { mutate, isPending } = useUpdateNote(id);
+  const { mutate, isPending, error } = useUpdateNote(id);
 
   if (isLoading) {
     return <ActivityIndicator size="large" />;
@@ -19,8 +19,7 @@ export default function EditNote() {
   }
 
   function handleSave(title: string, body: string) {
-    mutate({ id, title, body });
-    router.back();
+    mutate({ id, title, body }, { onSuccess: () => router.back() });
   }
 
   return (
@@ -31,6 +30,7 @@ export default function EditNote() {
         isSaving={isPending}
         initialTitle={note?.title}
         initialBody={note?.body}
+        errorMessage={error?.message}
       />
     </View>
   );
